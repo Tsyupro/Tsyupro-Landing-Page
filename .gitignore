@@ -1,0 +1,4 @@
+node_modules/
+.aistudio/
+bun.lock
+.DS_Store
