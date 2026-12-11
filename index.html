@@ -1,33 +1,48 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Цюпер Василь - репетитор програмування для школярів</title>
-  <meta name="description" content="Онлайн-репетитор програмування для школярів 10-17 років: Python, веб-розробка, ігри на Unity та вайб кодинг. Індивідуально від 550 грн, перше заняття безкоштовно.">
-  <meta name="theme-color" content="#0f1117">
+  <title>Цюпер Василь — репетитор програмування для школярів 10–17 років</title>
+  <meta name="description" content="Індивідуальний онлайн-репетитор програмування для школярів 10–17 років: Python, веб-розробка, ігри на Unity та вайб кодинг. Заняття 1:1 від 400 грн, перше — безкоштовно.">
+  <meta name="theme-color" content="#F8FAFC" id="metaThemeColor">
 
   <link rel="canonical" href="https://tsyupro.github.io/Tsyupro-Landing-Page/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Цюпер Василь - репетитор програмування для школярів">
+  <meta property="og:site_name" content="Цюпер Василь — репетитор програмування">
   <meta property="og:locale" content="uk_UA">
-  <meta property="og:title" content="Цюпер Василь - репетитор програмування для школярів">
-  <meta property="og:description" content="Python, веб-розробка, ігри на Unity та вайб кодинг для школярів 10-17 років. Індивідуальні онлайн-заняття від 550 грн, перше - безкоштовно.">
+  <meta property="og:title" content="Цюпер Василь — репетитор програмування для школярів 10–17 років">
+  <meta property="og:description" content="Індивідуальні онлайн-заняття 1:1: Python, веб-розробка, ігри на Unity та вайб кодинг. Перше пробне заняття — безкоштовно.">
   <meta property="og:url" content="https://tsyupro.github.io/Tsyupro-Landing-Page/">
   <meta property="og:image" content="https://tsyupro.github.io/Tsyupro-Landing-Page/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Цюпер Василь - репетитор програмування для школярів">
+  <meta property="og:image:alt" content="Цюпер Василь — репетитор програмування для школярів">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Цюпер Василь - репетитор програмування для школярів">
-  <meta name="twitter:description" content="Python, веб-розробка, ігри на Unity та вайб кодинг для школярів 10-17 років. Перше заняття безкоштовно.">
+  <meta name="twitter:title" content="Цюпер Василь — репетитор програмування для школярів">
+  <meta name="twitter:description" content="Python, веб-розробка, ігри на Unity та вайб кодинг 1:1 для школярів 10–17 років. Перше заняття безкоштовно.">
   <meta name="twitter:image" content="https://tsyupro.github.io/Tsyupro-Landing-Page/og-image.png">
 
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("metaThemeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#F8FAFC");
+      } catch (e) {}
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -37,7 +52,7 @@
         "@type": "WebSite",
         "@id": "https://tsyupro.github.io/Tsyupro-Landing-Page/#website",
         "url": "https://tsyupro.github.io/Tsyupro-Landing-Page/",
-        "name": "Цюпер Василь - репетитор програмування для школярів",
+        "name": "Цюпер Василь — репетитор програмування для школярів",
         "inLanguage": "uk"
       },
       {
@@ -47,7 +62,7 @@
         "url": "https://tsyupro.github.io/Tsyupro-Landing-Page/",
         "jobTitle": "Репетитор програмування",
         "image": "https://tsyupro.github.io/Tsyupro-Landing-Page/og-image.png",
-        "description": "Індивідуальні онлайн-заняття програмуванням для школярів 10-17 років: Python, веб-розробка, ігри на Unity та вайб кодинг.",
+        "description": "Індивідуальні онлайн-заняття програмуванням 1:1 для школярів 10–17 років: Python, веб-розробка, ігри на Unity та вайб кодинг.",
         "knowsAbout": ["Python", "Веб-розробка", "Розробка ігор на Unity", "Вайб кодинг"],
         "sameAs": ["https://t.me/tsyupro"]
       },
@@ -63,12 +78,51 @@
           "availableLanguage": "Українська",
           "serviceLocation": { "@type": "Place", "name": "Онлайн (Google Meet / Zoom)" }
         },
-        "offers": {
-          "@type": "Offer",
-          "description": "Разове заняття, 60 хвилин",
-          "price": "550",
-          "priceCurrency": "UAH",
-          "availability": "https://schema.org/OnlineOnly"
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Тарифи занять з програмування",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Пробне заняття",
+              "description": "Знайомство, оцінка рівня та підбір напрямку, 60 хвилин",
+              "price": "0",
+              "priceCurrency": "UAH",
+              "availability": "https://schema.org/OnlineOnly"
+            },
+            {
+              "@type": "Offer",
+              "name": "Разове заняття",
+              "description": "Індивідуальне заняття 1:1, 60 хвилин",
+              "price": "550",
+              "priceCurrency": "UAH",
+              "availability": "https://schema.org/OnlineOnly"
+            },
+            {
+              "@type": "Offer",
+              "name": "Пакет 4 заняття",
+              "description": "4 індивідуальні заняття по 60 хвилин (500 грн за урок)",
+              "price": "2000",
+              "priceCurrency": "UAH",
+              "availability": "https://schema.org/OnlineOnly"
+            },
+            {
+              "@type": "Offer",
+              "name": "Пакет 8 занять",
+              "description": "8 індивідуальних занять по 60 хвилин (450 грн за урок) і проміжний звіт для батьків",
+              "price": "3600",
+              "priceCurrency": "UAH",
+              "availability": "https://schema.org/OnlineOnly"
+            },
+            {
+              "@type": "Offer",
+              "name": "Повний курс: 24 заняття",
+              "description": "Системна програма одного напрямку з власним проєктом у портфоліо (400 грн за урок)",
+              "price": "9600",
+              "priceCurrency": "UAH",
+              "availability": "https://schema.org/OnlineOnly"
+            }
+          ]
         }
       },
       {
@@ -80,7 +134,7 @@
             "name": "З якого віку можна починати вчитися?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Залежить від напрямку: Python та логіку зазвичай починають з 10 років, веб-розробку - з 12, гри на Unity - з 11, вайб кодинг - з 13. Готовність дитини визначається на пробному занятті."
+              "text": "Залежить від напрямку: Python та логіку зазвичай починають з 10 років, ігри на Unity — з 11, веб-розробку — з 12, вайб кодинг — з 13. Остаточно готовність дитини визначаємо на безкоштовному пробному занятті."
             }
           },
           {
@@ -88,15 +142,15 @@
             "name": "Що потрібно для занять?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Комп'ютер або ноутбук із доступом до інтернету. Все програмне забезпечення безкоштовне, допоможу підготувати його перед першим заняттям."
+              "text": "Комп'ютер або ноутбук із доступом до інтернету та мікрофоном. Усе необхідне програмне забезпечення безкоштовне — я допомагаю встановити його ще до першого уроку."
             }
           },
           {
             "@type": "Question",
-            "name": "Чи є пробне заняття?",
+            "name": "Як проходить безкоштовне пробне заняття?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Так, перше заняття - знайомство: оцінюємо рівень, визначаємо напрямок, пробуємо формат. Воно безкоштовне."
+              "text": "Це повноцінна онлайн-зустріч-знайомство: спілкуємося з дитиною та батьками, визначаємо інтереси й рівень, пробуємо написати перші рядки коду та узгоджуємо індивідуальний план."
             }
           },
           {
@@ -104,15 +158,23 @@
             "name": "Скільки коштують заняття?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Разове заняття - 550 грн за 60 хвилин. Оплата пакетом вигідніша: 4 заняття - 2000 грн, 8 занять - 3600 грн, повний курс 24 заняття - 9600 грн. Пробне заняття безкоштовне."
+              "text": "Разове заняття 60 хвилин коштує 550 грн. Оплата пакетом вигідніша: 4 заняття — 2000 грн (500 грн/урок), 8 занять — 3600 грн (450 грн/урок), повний курс 24 заняття — 9600 грн (400 грн/урок). Перше пробне заняття безкоштовне."
             }
           },
           {
             "@type": "Question",
-            "name": "А що, як дитині не сподобається?",
+            "name": "Як батьки дізнаються про прогрес дитини?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Це нормально. Пробуємо інший напрямок або темп. Головна мета - щоб дитина отримувала задоволення від навчання, тому завжди прислухаюся до її інтересів."
+              "text": "Я регулярно ділюся зворотним зв'язком у Telegram, показую виконані завдання й готові міні-проєкти, а в пакетах від 8 занять готую структурований проміжний звіт про досягнення та подальший план."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "А що, якщо дитині не підійде обраний напрямок?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Це абсолютно нормально. Ми без стресу змінюємо напрямок, темп або формат завдань — головне, щоб дитина відчувала цікавість і бачила власний результат."
             }
           }
         ]
@@ -121,634 +183,1363 @@
   }
   </script>
 </head>
-<body>
-
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <span class="preloader__logo">ВЦ</span>
-      <span class="preloader__bar"><i></i></span>
-    </div>
-  </div>
-
-  <div class="progress" id="progressBar" aria-hidden="true"></div>
+<body id="top">
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
 
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <nav class="nav__links" id="navLinks">
-        <a href="#about">Про мене</a>
+      <a href="#top" class="nav__brand">
+        <span class="nav__mark" aria-hidden="true">ВЦ</span>
+        <span>Цюпер Василь</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Основна навігація">
         <a href="#directions">Напрямки</a>
+        <a href="#format">Формат</a>
+        <a href="#sandbox">Пісочниця</a>
         <a href="#pricing">Тарифи</a>
-        <a href="#how">Як проходить</a>
-        <a href="#reviews">Відгуки</a>
         <a href="#faq">FAQ</a>
-        <button id="themeToggle" class="theme-toggle" aria-label="Перемкнути тему">
-          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <div class="nav__mobile-actions">
+          <button
+            type="button"
+            class="btn btn--primary nav__mobile-cta"
+            data-open-modal
+            data-plan="Пробне заняття (0 грн)"
+          >
+            Пробне заняття
+          </button>
+        </div>
+      </nav>
+
+      <div class="nav__cta-wrap">
+        <button
+          type="button"
+          class="theme-switch nav__theme"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Увімкнути темну тему"
+          title="Темна тема"
+        >
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke-linecap="round"/>
           </svg>
         </button>
-        <button class="btn btn--small" data-open-modal>Написати мені</button>
-      </nav>
-<button class="nav__burger" id="navToggle" aria-label="Відкрити меню">
-        <span></span><span></span><span></span>
-      </button>
+        <button
+          type="button"
+          class="btn btn--primary btn--sm nav__cta"
+          data-open-modal
+          data-plan="Пробне заняття (0 грн)"
+        >
+          Пробне заняття
+        </button>
+        <button
+          type="button"
+          class="nav__burger"
+          id="navToggle"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+    <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
     <div class="nav__mask" id="navMask" aria-hidden="true"></div>
   </header>
 
-  <section class="hero" id="hero">
-    <div class="hero__orbs" aria-hidden="true">
-      <span class="hero__orb hero__orb--one"></span>
-      <span class="hero__orb hero__orb--two"></span>
-    </div>
-    <div class="hero__grid" aria-hidden="true"></div>
-    <canvas class="hero__rain" id="codeRain" aria-hidden="true"></canvas>
-    <div class="container hero__inner">
-      <div class="hero__badge hero-anim">Онлайн заняття</div>
-      <h1 class="hero-anim"><span class="hero__name">Цюпер Василь</span></h1>
-<p class="hero__subtitle hero-anim">
-        Репетитор програмування для школярів 10-17 років.<br>
-        Допоможу зробити перші кроки в IT легко та з інтересом.
-      </p>
-
-      <div class="hero__terminal hero-anim" aria-hidden="true">
-        <div class="terminal__bar">
-          <span class="terminal__dots"><i></i><i></i><i></i></span>
-          <span class="terminal__title">vasyl_teacher@home: ~</span>
-        </div>
-        <div class="terminal__body">
-          <p class="terminal__line"><span class="terminal__prompt">$</span> python3 teach.py --start</p>
-          <p class="terminal__line terminal__muted">> Налаштовую цікаве навчання...</p>
-          <p class="terminal__line terminal__typed">
-            <span class="terminal__prompt">$</span>
-            <span id="typedOut"></span><span class="typed__cursor"></span>
-          </p>
-        </div>
-      </div>
-
-      <div class="hero__actions hero-anim">
-        <a href="https://t.me/tsyupro" target="_blank" rel="noopener" class="btn btn--primary">Телеграм</a>
-        <a href="#directions" class="btn btn--ghost">Обрати напрямок</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span class="marquee__group">
-        <span class="marquee__item">Python</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">HTML</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">CSS</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">JavaScript</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">C#</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Unity</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Алгоритми</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Логіка</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Розробка ігор</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Вайб кодинг</span>
-      </span>
-      <span class="marquee__group">
-        <span class="marquee__item">Python</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">HTML</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">CSS</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">JavaScript</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">C#</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Unity</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Алгоритми</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Логіка</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Розробка ігор</span><span class="marquee__sep">•</span>
-        <span class="marquee__item">Вайб кодинг</span>
-      </span>
-    </div>
-  </div>
-
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section__title reveal">Про мене</h2>
-      <div class="about">
-        <div class="about__text reveal">
-          <p>
-            Мене звати Василь. Вже понад 3 роки навчаю школярів програмування:
-            від перших логічних задач до створення власних проєктів.
-          </p>
-          <p>
-            Моя мета - не просто дати мову програмування, а навчити мислити:
-            розбивати задачу на кроки, шукати рішення та доводити проєкт до кінця.
-          </p>
-          <ul class="about__list">
-            <li>До кожного учня - індивідуальний план і темп</li>
-            <li>Практика з першого заняття, а не нудна теорія</li>
-            <li>Допомога з домашніми та шкільними проєктами</li>
-            <li>Терпляче пояснення складних тем простими словами</li>
-          </ul>
-        </div>
-        <div class="about__facts">
-          <div class="fact reveal">
-            <div class="fact__num" data-counter="3" data-suffix="+">0</div>
-            <div class="fact__label">роки викладання</div>
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <p class="kicker">Онлайн-заняття 1:1 · Для школярів 10–17 років</p>
+            <h1 class="hero__title" id="heroTitle">
+              Програмування, яке справді <span class="hero__accent">захоплює дитину</span>
+            </h1>
+            <p class="hero__lead">
+              Індивідуальні уроки з Python, веб-розробки, ігор на Unity та вайб кодингу.
+              Без сухої теорії — учень пише код із першого заняття і створює власні робочі проєкти.
+            </p>
+            <div class="hero__actions">
+              <button
+                type="button"
+                class="btn btn--primary btn--lg"
+                data-open-modal
+                data-plan="Пробне заняття (0 грн)"
+              >
+                Записатися на безкоштовне заняття
+              </button>
+              <a href="#quiz" class="btn btn--ghost btn--lg">Підібрати напрямок</a>
+            </div>
+            <p class="hero__meta">
+              Перший урок 60 хв — 0 грн
+              <span aria-hidden="true">·</span>
+              Google Meet або Zoom
+              <span aria-hidden="true">·</span>
+              Безкоштовне ПЗ
+            </p>
           </div>
-<div class="fact reveal">
-            <div class="fact__num" data-counter="137" data-suffix="+">0</div>
-            <div class="fact__label">учнів за цей час</div>
-          </div>
-          <div class="fact reveal">
-            <div class="fact__num" data-counter="4">0</div>
-            <div class="fact__label">напрямки навчання</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section section--alt" id="how">
-    <div class="container">
-      <h2 class="section__title reveal">Як проходить навчання</h2>
-      <div class="steps reveal">
-        <span class="steps__line" aria-hidden="true"></span>
-        <article class="step">
-          <span class="step__num">01</span>
-          <h3>Знайомство</h3>
-          <p>Безкоштовне пробне заняття: знайомимося, оцінюємо рівень та інтереси.</p>
-        </article>
-        <article class="step">
-          <span class="step__num">02</span>
-          <h3>Особистий план</h3>
-          <p>Складаю програму під дитину: темп, напрямок і мета навчання.</p>
-        </article>
-        <article class="step">
-          <span class="step__num">03</span>
-          <h3>Заняття</h3>
-          <p>Практика замість теорії: пишемо код, розбираємо задачі, закріплюємо.</p>
-        </article>
-        <article class="step">
-          <span class="step__num">04</span>
-          <h3>Власний проєкт</h3>
-          <p>Наприкінці курсу учень створює проєкт, яким пишається.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+          <div class="hero-showcase" id="heroShowcase" aria-label="Приклади коду на заняттях">
+            <div class="hero-showcase__head">
+              <div class="hero-showcase__tabs" role="tablist" aria-label="Напрямки коду">
+                <button
+                  type="button"
+                  class="hero-showcase__tab is-active"
+                  id="heroTabPython"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="heroCodePanel"
+                  data-hero-track="python"
+                >
+                  snake.py
+                </button>
+                <button
+                  type="button"
+                  class="hero-showcase__tab"
+                  id="heroTabWeb"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="heroCodePanel"
+                  data-hero-track="web"
+                >
+                  card.html
+                </button>
+                <button
+                  type="button"
+                  class="hero-showcase__tab"
+                  id="heroTabUnity"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="heroCodePanel"
+                  data-hero-track="unity"
+                >
+                  jump.cs
+                </button>
+                <button
+                  type="button"
+                  class="hero-showcase__tab"
+                  id="heroTabVibe"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="heroCodePanel"
+                  data-hero-track="vibe"
+                >
+                  bot.prompt
+                </button>
+              </div>
+              <span class="hero-showcase__lang" id="heroCodeLang">Python</span>
+            </div>
 
-  <section class="section" id="directions">
-    <div class="container">
-      <h2 class="section__title reveal">Напрямки навчання</h2>
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.5c-1.7 0-2.6 1-2.6 2.4 0 1.5 1.2 2.3 2.6 3 1.9 1 3.3 2.7 3.3 4.9 0 3.2-2.6 5.6-6 6 1-2.5 2.8-3.6 3.8-4.4 1-.8 1.4-2.2.9-3.5-.5-1.3-1.7-2-3-1.6-1.3.4-2 1.5-1.9 2.8"/>
-              <path d="M12.6 2.9h.01"/>
-              <path d="M10.9 2.3 9.2 1.2"/>
-              <path d="M9.7 1.9 9 0.9"/>
-            </svg>
-          </div>
-          <h3>Python</h3>
-          <p>
-            Ідеальний старт для новачка. Основи синтаксису, цикли, функції,
-            прості ігри та розв'язування задач. Підготує до ЗНО/НМТ з інформатики.
-          </p>
-          <ul class="card__list">
-            <li>З нуля до власних проєктів</li>
-            <li>Вік: від 10 років</li>
-          </ul>
-        </article>
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4.5" width="18" height="15" rx="2"/>
-              <path d="M3 9h18"/>
-              <path d="M5.9 6.8h.01"/>
-              <path d="M8.5 6.8h.01"/>
-              <path d="M9.8 12.3l-2 2 2 2"/>
-              <path d="M14.2 12.3l2 2-2 2"/>
-              <path d="M12.8 11.4l-1.4 4.4"/>
-            </svg>
-          </div>
-          <h3>Веб-розробка</h3>
-          <p>
-            Створення справжніх сайтів: HTML, CSS, JavaScript.
-            Учень побачить результат своєї роботи в браузері вже на першому занятті.
-          </p>
-          <ul class="card__list">
-            <li>Сайт-візитка як підсумковий проєкт</li>
-            <li>Вік: від 12 років</li>
-          </ul>
-        </article>
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="6.5" width="19" height="11" rx="3.5"/>
-              <path d="M6 9.5h4"/>
-              <path d="M8 7.5v4"/>
-              <path d="M15 12.8h.01"/>
-              <path d="M17.6 11.2h.01"/>
-            </svg>
-          </div>
-          <h3>Ігри на Unity</h3>
-          <p>
-            Навчання через створення ігор: керування персонажем, рівні, механіки.
-            Програмуємо на C#, розвиваємо логіку та творче мислення.
-          </p>
-          <ul class="card__list">
-            <li>Розробка 2D-ігор крок за кроком</li>
-            <li>Вік: від 11 років</li>
-          </ul>
-        </article>
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3.5l1.7 4.3 4.3 1.7-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7z"/>
-              <path d="M18.8 15.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/>
-              <path d="M5.5 4.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>
-            </svg>
-          </div>
-          <h3>Вайб кодинг</h3>
-          <p>
-            Створення програм за допомогою штучного інтелекту: описуєш ідею словами,
-            а ШІ допомагає її реалізувати. Вчимося грамотно писати запити, читати
-            та розуміти згенерований код і доводити проєкти до кінця.
-          </p>
-          <ul class="card__list">
-            <li>Практика з сучасними AI-інструментами</li>
-            <li>Вік: від 13 років</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+            <div class="hero-showcase__body" id="heroCodePanel" role="tabpanel" aria-labelledby="heroTabPython">
+              <pre class="hero-showcase__code"><code id="heroCodeLines"><span class="code-line"><span class="code-ln">1</span><span class="code-src"><span class="tok-kw">def</span> <span class="tok-fn">collect_coin</span>(score, combo):</span></span>
+<span class="code-line"><span class="code-ln">2</span><span class="code-src">    bonus = <span class="tok-num">10</span> * combo</span></span>
+<span class="code-line"><span class="code-ln">3</span><span class="code-src">    <span class="tok-kw">return</span> score + bonus</span></span>
+<span class="code-line"><span class="code-ln">4</span><span class="code-src"></span></span>
+<span class="code-line"><span class="code-ln">5</span><span class="code-src">score = <span class="tok-fn">collect_coin</span>(<span class="tok-num">90</span>, combo=<span class="tok-num">3</span>)</span></span>
+<span class="code-line"><span class="code-ln">6</span><span class="code-src"><span class="tok-kw">if</span> score &gt;= <span class="tok-num">100</span>:</span></span>
+<span class="code-line"><span class="code-ln">7</span><span class="code-src">    <span class="tok-fn">print</span>(<span class="tok-str">f"Рівень 3 · Бали: {score}"</span>)</span></span></code></pre>
 
-  <section class="section section--alt" id="quiz">
-    <div class="container container--narrow">
-      <h2 class="section__title reveal">Квіз: який напрямок тобі підходить?</h2>
-      <div class="quiz reveal" id="quizCard">
-        <noscript>
-          <p class="quiz__noscript">
-            Напрямки навчання: Python, веб-розробка, ігри на Unity, вайб кодинг.
-            Перше заняття безкоштовне - напишіть у Telegram: <a href="https://t.me/tsyupro" target="_blank" rel="noopener">@tsyupro</a>.
-          </p>
-        </noscript>
-        <div class="quiz__head">
-          <span class="quiz__step" id="quizStepText">1 / 4</span>
-          <div class="quiz__dots" id="quizDots"></div>
-        </div>
-        <h3 class="quiz__question" id="quizQuestion"></h3>
-        <div class="quiz__options" id="quizOptions"></div>
-        <div class="quiz__nav">
-          <button class="quiz__back btn btn--ghost" id="quizBack">Назад</button>
-        </div>
-        <div class="quiz__result" id="quizResult" hidden>
-          <span class="quiz__result-badge">Тобі підходить</span>
-          <h3 id="quizResultTitle"></h3>
-          <p id="quizResultText"></p>
-          <div class="quiz__result-actions">
-            <button class="btn btn--primary" data-open-modal>Записатися на заняття</button>
-            <button class="btn btn--ghost" id="quizRestart">Пройти ще раз</button>
+              <div class="hero-showcase__output" aria-live="polite">
+                <div class="hero-showcase__output-head">
+                  <span class="hero-showcase__output-label" id="heroOutputLabel">Результат запуску</span>
+                  <span class="hero-showcase__output-meta" id="heroOutputMeta">Перше заняття · 10+ років</span>
+                </div>
+                <div class="hero-showcase__output-body" id="heroOutputBody">
+                  <div class="hero-out-terminal">
+                    <span class="hero-out-prompt">&gt;</span>
+                    <span>Рівень 3 · Бали: 120 · Новий рекорд!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-showcase__footer">
+              <p class="hero-showcase__note" id="heroCodeNote">
+                Логіка, змінні та перша гра без складної теорії
+              </p>
+              <a href="#sandbox" class="hero-showcase__link" id="heroOpenSandbox">
+                <span>Відкрити в пісочниці</span>
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 8h10m-4-4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="format">
-    <div class="container">
-      <h2 class="section__title reveal">Як проходять заняття</h2>
-      <div class="cards cards--wide">
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">1:1</div>
-          <h3>Індивідуально, один на один</h3>
-          <p>
-            Програма і темп під вашу дитину. Повна увага викладача - без групових черг і зайвих пояснень для «всіх».
-          </p>
-        </article>
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">60</div>
-          <h3>Онлайн 60 хвилин</h3>
-          <p>
-            Заняття в Google Meet або Zoom з демонстрацією екрана та спільною роботою над кодом. Підходить учням із будь-якого міста.
-          </p>
-        </article>
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">✓</div>
-          <h3>Підтримка між заняттями</h3>
-          <p>
-            Домашні завдання з перевіркою, допомога в Telegram між уроками та звіт для батьків про прогрес.
-          </p>
-        </article>
+        <dl class="metrics" aria-label="Ключові факти">
+          <div class="metric">
+            <dt class="metric__label">роки викладання школярам</dt>
+            <dd class="metric__value">3+</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">учнів пройшли навчання</dt>
+            <dd class="metric__value">137+</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">сучасні напрямки в IT</dt>
+            <dd class="metric__value">4</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">індивідуальний формат онлайн</dt>
+            <dd class="metric__value">1:1</dd>
+          </div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="pricing">
-    <div class="container">
-      <h2 class="section__title reveal">Тарифи</h2>
-      <div class="pricing">
-        <article class="price reveal">
-          <h3 class="price__name">Пробне заняття</h3>
-          <div class="price__amount">0<span class="price__per">грн</span></div>
-          <ul class="price__features">
-            <li>Знайомство та оцінка рівня</li>
-            <li>Оберемо напрямок разом</li>
-            <li>Без жодних зобов'язань</li>
-          </ul>
-          <button class="btn btn--ghost price__btn" data-open-modal>Записатися</button>
-        </article>
-        <article class="price reveal">
-          <h3 class="price__name">Разове заняття</h3>
-          <div class="price__amount">550<span class="price__per">грн / 60 хв</span></div>
-          <ul class="price__features">
-            <li>Програма під одну дитину</li>
-            <li>Заняття в Google Meet / Zoom</li>
-            <li>Домашні завдання з перевіркою</li>
-            <li>Викладач на зв'язку в Telegram</li>
-          </ul>
-          <button class="btn btn--primary price__btn" data-open-modal>Записатися</button>
-        </article>
-        <article class="price reveal">
-<h3 class="price__name">Пакет 4 заняття</h3>
-          <div class="price__amount">2000<span class="price__per">грн</span></div>
-          <ul class="price__features">
-            <li>500 грн за заняття</li>
-            <li>Економія 200 грн</li>
-            <li>Зручний графік на місяць</li>
-          </ul>
-          <button class="btn btn--primary price__btn" data-open-modal>Записатися</button>
-        </article>
-        <article class="price price--popular reveal">
-          <span class="price__badge">Популярний</span>
-<h3 class="price__name">Пакет 8 занять</h3>
-          <div class="price__amount">3600<span class="price__per">грн</span></div>
-          <ul class="price__features">
-            <li>450 грн за заняття</li>
-            <li>Економія 800 грн</li>
-            <li>Стабільний розклад на 2 місяці</li>
-            <li>Проміжний звіт для батьків</li>
-          </ul>
-<button class="btn btn--primary price__btn" data-open-modal>Записатися</button>
-        </article>
-        <article class="price price--wide price--gradient reveal">
-          <span class="price__badge">Повний курс</span>
-          <div class="price__text">
-            <h3 class="price__name">Повний курс: 24 заняття</h3>
-            <ul class="price__features">
-              <li>Системна програма одного напрямку з нуля до результату</li>
-              <li>≈ 3 місяці занять: два заняття на тиждень</li>
-              <li>Особистий план, проміжні звіти для батьків</li>
-              <li>Готовий проєкт у портфоліо на випуску</li>
+    <!-- 2. DIRECTIONS -->
+    <section class="section section--alt" id="directions" aria-labelledby="directionsTitle">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Навчальні програми</p>
+          <h2 class="section__title" id="directionsTitle">Чотири напрямки під інтереси дитини</h2>
+          <p class="section__sub">
+            Починаємо з того, що справді цікаво учню — від першої гри на Python до сучасних проєктів зі штучним інтелектом.
+          </p>
+        </div>
+
+        <div class="directions-grid">
+          <article class="dir-card">
+            <div class="dir-card__top">
+              <span class="dir-card__index">01</span>
+              <span class="dir-card__meta">Від 10 років · З нуля</span>
+            </div>
+            <h3 class="dir-card__title">Python</h3>
+            <p class="dir-card__desc">
+              Ідеальний старт для новачка. Освоюємо логіку, цикли, функції, роботу з даними та створення власних ігор і Telegram-ботів. Хороша база для НМТ з інформатики.
+            </p>
+            <div class="dir-card__syllabus">
+              <button
+                type="button"
+                class="syllabus-toggle"
+                aria-expanded="false"
+                aria-controls="syllabus-python"
+              >
+                <span>Що пройдемо в програмі</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="syllabus-panel" id="syllabus-python" hidden>
+                <ul>
+                  <li>Змінні, умови, цикли та алгоритмічне мислення</li>
+                  <li>Функції, списки, словники й чиста структура коду</li>
+                  <li>Графічні 2D-ігри та робота з подіями (Pygame / Tkinter)</li>
+                  <li>Підсумковий проєкт: власна гра або Telegram-бот</li>
+                </ul>
+              </div>
+            </div>
+            <div class="dir-card__foot">
+              <span class="dir-card__outcome">Результат: власна гра або бот</span>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                data-open-modal
+                data-direction="Python"
+              >
+                Обрати Python
+              </button>
+            </div>
+          </article>
+
+          <article class="dir-card">
+            <div class="dir-card__top">
+              <span class="dir-card__index">02</span>
+              <span class="dir-card__meta">Від 12 років · HTML / CSS / JS</span>
+            </div>
+            <h3 class="dir-card__title">Веб-розробка</h3>
+            <p class="dir-card__desc">
+              Створення справжніх адаптивних сайтів, які відкриваються на телефоні й комп'ютері. Дитина бачить результат у браузері вже на першому уроці.
+            </p>
+            <div class="dir-card__syllabus">
+              <button
+                type="button"
+                class="syllabus-toggle"
+                aria-expanded="false"
+                aria-controls="syllabus-web"
+              >
+                <span>Що пройдемо в програмі</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="syllabus-panel" id="syllabus-web" hidden>
+                <ul>
+                  <li>Семантичний HTML5 та сучасна верстка (Flexbox і Grid)</li>
+                  <li>Адаптивний дизайн під смартфони й анімації на CSS</li>
+                  <li>Інтерактив на JavaScript: форми, кошик, динаміка сторінки</li>
+                  <li>Підсумковий проєкт: опублікований сайт у портфоліо</li>
+                </ul>
+              </div>
+            </div>
+            <div class="dir-card__foot">
+              <span class="dir-card__outcome">Результат: власний живий сайт</span>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                data-open-modal
+                data-direction="Веб-розробка"
+              >
+                Обрати веб
+              </button>
+            </div>
+          </article>
+
+          <article class="dir-card">
+            <div class="dir-card__top">
+              <span class="dir-card__index">03</span>
+              <span class="dir-card__meta">Від 11 років · C# та 2D-ігри</span>
+            </div>
+            <h3 class="dir-card__title">Ігри на Unity</h3>
+            <p class="dir-card__desc">
+              Перетворюємо любов до ігор на навичку їх створення. Керування персонажем, фізика, рівні, вороги та рахунок — усе програмуємо на C#.
+            </p>
+            <div class="dir-card__syllabus">
+              <button
+                type="button"
+                class="syllabus-toggle"
+                aria-expanded="false"
+                aria-controls="syllabus-unity"
+              >
+                <span>Що пройдемо в програмі</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="syllabus-panel" id="syllabus-unity" hidden>
+                <ul>
+                  <li>Інтерфейс Unity, сцени, спрайти та 2D-фізика</li>
+                  <li>Скрипти на C#: рух героя, стрибки, зіткнення, здоров'я</li>
+                  <li>Дизайн рівнів, інтерфейс гри, звуки та анімації</li>
+                  <li>Підсумковий проєкт: готова гра, яку можна дати друзям</li>
+                </ul>
+              </div>
+            </div>
+            <div class="dir-card__foot">
+              <span class="dir-card__outcome">Результат: грабельна 2D-гра</span>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                data-open-modal
+                data-direction="Ігри на Unity"
+              >
+                Обрати Unity
+              </button>
+            </div>
+          </article>
+
+          <article class="dir-card">
+            <div class="dir-card__top">
+              <span class="dir-card__index">04</span>
+              <span class="dir-card__meta">Від 13 років · AI-інструменти</span>
+            </div>
+            <h3 class="dir-card__title">Вайб кодинг</h3>
+            <p class="dir-card__desc">
+              Сучасна розробка програм за допомогою штучного інтелекту: вчимося чітко формулювати задачі, розуміти згенерований код, знаходити помилки й доводити ідею до запуску.
+            </p>
+            <div class="dir-card__syllabus">
+              <button
+                type="button"
+                class="syllabus-toggle"
+                aria-expanded="false"
+                aria-controls="syllabus-vibe"
+              >
+                <span>Що пройдемо в програмі</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="syllabus-panel" id="syllabus-vibe" hidden>
+                <ul>
+                  <li>Постановка технічного завдання та розбиття ідеї на кроки</li>
+                  <li>Грамотна робота з AI-асистентами для написання коду</li>
+                  <li>Читання, перевірка та виправлення коду без сліпого копіювання</li>
+                  <li>Підсумковий проєкт: робочий веб-додаток або інструмент</li>
+                </ul>
+              </div>
+            </div>
+            <div class="dir-card__foot">
+              <span class="dir-card__outcome">Результат: власний веб-додаток</span>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                data-open-modal
+                data-direction="Вайб кодинг"
+              >
+                Обрати вайб кодинг
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE QUIZ -->
+    <section class="section" id="quiz" aria-labelledby="quizTitle">
+      <div class="container container--narrow">
+        <div class="section__head section__head--center">
+          <p class="kicker">Підбір за 1 хвилину</p>
+          <h2 class="section__title" id="quizTitle">Який напрямок підійде саме вашій дитині?</h2>
+          <p class="section__sub">
+            Дайте відповідь на 4 короткі запитання — система підкаже оптимальний старт і одразу підставить його у форму запису.
+          </p>
+        </div>
+
+        <div class="quiz" id="quizCard">
+          <noscript>
+            <p class="quiz__noscript">
+              Напрямки навчання: Python, веб-розробка, ігри на Unity, вайб кодинг.
+              Перше заняття безкоштовне — напишіть у Telegram:
+              <a href="https://t.me/tsyupro" target="_blank" rel="noopener noreferrer">@tsyupro</a>.
+            </p>
+          </noscript>
+
+          <div id="quizBody">
+            <div class="quiz__top">
+              <span class="quiz__step" id="quizStepText">Крок 1 з 4</span>
+              <div class="quiz__bar" aria-hidden="true">
+                <span class="quiz__bar-fill" id="quizBarFill"></span>
+              </div>
+            </div>
+
+            <h3 class="quiz__question" id="quizQuestion"></h3>
+            <div class="quiz__options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+
+            <div class="quiz__nav">
+              <button type="button" class="btn btn--ghost btn--sm" id="quizBack" hidden>
+                Назад
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz__result" id="quizResult" hidden aria-live="polite">
+            <p class="kicker">Рекомендований старт</p>
+            <h3 class="quiz__result-title" id="quizResultTitle"></h3>
+            <p class="quiz__result-text" id="quizResultText"></p>
+            <div class="quiz__result-actions">
+              <button type="button" class="btn btn--primary" id="quizBookBtn" data-open-modal>
+                Записатися на пробне заняття
+              </button>
+              <button type="button" class="btn btn--ghost" id="quizRestart">
+                Пройти ще раз
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT & FORMAT (UNIFIED) -->
+    <section class="section section--alt" id="format" aria-labelledby="formatTitle">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Викладач та формат</p>
+          <h2 class="section__title" id="formatTitle">Прозорий процес для батьків і живий інтерес для дитини</h2>
+        </div>
+
+        <div class="format-split">
+          <div class="mentor-copy">
+            <h3>Мене звати Василь Цюпер</h3>
+            <p>
+              Понад 3 роки я навчаю школярів програмування — від перших логічних задач до завершених ігор, сайтів і ботів.
+              За цей час допоміг понад 137 учням зробити впевнений старт в IT.
+            </p>
+            <p>
+              Моя мета — не завчити синтаксис, а навчити дитину мислити: розбивати складну задачу на зрозумілі кроки,
+              не боятися помилок і доводити власний проєкт до результату.
+            </p>
+            <ul class="check-list">
+              <li>Індивідуальний план і темп — без групових черг та поспіху</li>
+              <li>Практика з першої хвилини уроку, складні теми простими словами</li>
+              <li>Підтримка учня в Telegram між заняттями та перевірка домашніх</li>
+              <li>Зрозумілий зворотний зв'язок і проміжні звіти для батьків</li>
             </ul>
           </div>
-          <div class="price__buy">
-            <div class="price__amount">9600<span class="price__per">грн · 400 грн/заняття</span></div>
-            <button class="btn btn--primary price__btn" data-open-modal>Записатися</button>
-          </div>
-        </article>
-      </div>
-      <p class="pricing__note">
-        Оплата пакетом наперед вигідніша: 4 заняття - 2000 грн, 8 занять - 3600 грн,
-        повний курс 24 заняття - 9600 грн. Пробне заняття безкоштовне.
-      </p>
-    </div>
-  </section>
 
-  <section class="section section--alt" id="gallery">
-    <div class="container">
-      <h2 class="section__title reveal">Що створюють учні</h2>
-      <div class="gallery">
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Сайт-візитка «Пані Торт».jpg" alt="Сайт-візитка «Пані Торт»" loading="lazy">
-            <span class="gallery__badge">Web</span>
-          </div>
-          <figcaption><h3>Сайт-візитка «Пані Торт»</h3><p>Перші HTML і CSS</p></figcaption>
-        </figure>
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Гра «Змійка».jpg" alt="Гра «Змійка»" loading="lazy">
-            <span class="gallery__badge">Python</span>
-          </div>
-          <figcaption><h3>Гра «Змійка»</h3><p>Логіка, цикли, події</p></figcaption>
-        </figure>
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Платформер «Кіт-космонавт».jpg" alt="Платформер «Кіт-космонавт»" loading="lazy">
-            <span class="gallery__badge">Unity</span>
-          </div>
-          <figcaption><h3>Платформер «Кіт-космонавт»</h3><p>Рівні та фізика</p></figcaption>
-        </figure>
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Сайт для маминого магазину.jpg" alt="Сайт для маминого магазину" loading="lazy">
-            <span class="gallery__badge">Web</span>
-          </div>
-          <figcaption><h3>Сайт для маминого магазину</h3><p>JavaScript, кошик</p></figcaption>
-        </figure>
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Бот-помічник для школи.jpg" alt="Бот-помічник для школи" loading="lazy">
-            <span class="gallery__badge">Python</span>
-          </div>
-          <figcaption><h3>Бот-помічник для школи</h3><p>Telegram API</p></figcaption>
-        </figure>
-        <figure class="gallery__item reveal">
-          <div class="gallery__thumb">
-            <img src="photo/Космічний шутер.jpg" alt="Космічний шутер" loading="lazy">
-            <span class="gallery__badge">Unity</span>
-          </div>
-          <figcaption><h3>Космічний шутер</h3><p>2D-механіки, рахунок</p></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+          <aside class="format-specs" aria-label="Умови занять">
+            <h3 class="format-specs__title">Як організовані уроки</h3>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Формат</dt>
+                <dd>Індивідуально 1:1</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Тривалість</dt>
+                <dd>60 хвилин</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Платформа</dt>
+                <dd>Google Meet або Zoom</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Мова занять</dt>
+                <dd>Українська</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Обладнання</dt>
+                <dd>ПК або ноутбук, ПЗ безкоштовне</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Зв'язок</dt>
+                <dd>Допомога в Telegram між уроками</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
 
-  <section class="section" id="reviews">
-    <div class="container">
-      <h2 class="section__title reveal">Відгуки учнів та батьків</h2>
-      <div class="reviews reveal">
-        <button class="reviews__arrow reviews__arrow--prev" id="revPrev" aria-label="Попередній відгук">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="reviews__viewport">
-          <div class="reviews__track" id="revTrack">
-            <article class="card card--review review">
-              <p class="review__text">
-                Син чекає на кожне заняття. Почали з нуля, а за пів року дитина вже
-                робить власні прості ігри в Python. Дуже раді, що знайшли Василя.
-              </p>
-              <div class="review__author">
-                <span class="review__name">Оксана</span>
-                <span class="review__role">мама учня, 11 років</span>
-              </div>
-            </article>
-            <article class="card card--review review">
-              <p class="review__text">
-                Василь усе пояснює просто і без зайвої термінології. Навіть складні теми
-                стають зрозумілими. Заняття проходять цікаво, майже як гра.
-              </p>
-              <div class="review__author">
-                <span class="review__name">Дмитро</span>
-                <span class="review__role">учень, 13 років</span>
-              </div>
-            </article>
-            <article class="card card--review review">
-              <p class="review__text">
-                Донька навчається робити сайти. Дуже подобається, що є домашні завдання
-                і викладач завжди на зв'язку в Telegram, якщо виникають питання.
-              </p>
-              <div class="review__author">
-                <span class="review__name">Наталія</span>
-                <span class="review__role">мама учениці, 14 років</span>
-              </div>
-            </article>
-            <article class="card card--review review">
-              <p class="review__text">
-                Пройшли квіз на сайті, син сам обрав веб-розробку. Василь втримав цей інтерес,
-                тепер дитина робить сайти із задоволенням.
-              </p>
-              <div class="review__author">
-                <span class="review__name">Ольга</span>
-                <span class="review__role">мама, 10 років</span>
-              </div>
-            </article>
-            <article class="card card--review review">
-              <p class="review__text">
-                Брав уроки Unity, зробив гру про космос, яку показував друзям у школі.
-                Це більше, ніж уроки, це впевненість у собі.
-              </p>
-              <div class="review__author">
-                <span class="review__name">Максим</span>
-                <span class="review__role">учень, 12 років</span>
-              </div>
-            </article>
+        <ol class="timeline" aria-label="Етапи навчання">
+          <li class="timeline__item">
+            <span class="timeline__num">01</span>
+            <h4>Знайомство</h4>
+            <p>Безкоштовне пробне заняття: спілкуємося, оцінюємо рівень і пробуємо перший міні-код.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__num">02</span>
+            <h4>Особистий план</h4>
+            <p>Узгоджуємо напрямок, комфортний графік і конкретну мету на найближчі місяці.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__num">03</span>
+            <h4>Практика 1:1</h4>
+            <p>На кожному уроці пишемо код разом, закріплюємо тему на задачах і розбираємо питання.</p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__num">04</span>
+            <h4>Власний проєкт</h4>
+            <p>Учень презентує готову гру, сайт або додаток, яким справді пишається.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE LIVE CODE SANDBOX -->
+    <section class="section" id="sandbox" aria-labelledby="sandboxTitle">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="kicker">Спробуйте формат просто зараз</p>
+            <h2 class="section__title" id="sandboxTitle">Інтерактивна пісочниця: змініть код — побачите результат</h2>
+            <p class="section__sub">
+              Покрутіть параметри разом із дитиною: так само наочно й без сухої теорії ми розбираємо кожну тему на заняттях.
+            </p>
+          </div>
+
+          <div class="filter-bar sandbox-tabs" role="tablist" aria-label="Напрямок пісочниці">
+            <button type="button" class="filter-btn is-active" role="tab" id="tab-python" aria-selected="true" aria-controls="sbPanelPython" data-sandbox-tab="python">Python</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-web" aria-selected="false" aria-controls="sbPanelWeb" data-sandbox-tab="web">Веб-розробка</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-unity" aria-selected="false" aria-controls="sbPanelUnity" data-sandbox-tab="unity">Ігри на Unity</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-vibe" aria-selected="false" aria-controls="sbPanelVibe" data-sandbox-tab="vibe">Вайб кодинг</button>
           </div>
         </div>
-        <button class="reviews__arrow reviews__arrow--next" id="revNext" aria-label="Наступний відгук">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <div class="reviews__dots" id="revDots" aria-hidden="true"></div>
-    </div>
-  </section>
 
-  <section class="section section--alt" id="faq">
-    <div class="container container--narrow">
-      <h2 class="section__title reveal">Часті запитання</h2>
-      <div class="faq">
-        <details class="faq__item reveal">
-          <summary>З якого віку можна починати вчитися?</summary>
-          <p>
-            Залежить від напрямку. Python та логіку зазвичай починають з 10 років,
-            веб-розробку - з 12, гри на Unity - з 11, вайб кодинг - з 13. Але все індивідуально,
-            готовність дитини визначається на пробному занятті.
-          </p>
-        </details>
-        <details class="faq__item reveal">
-          <summary>Що потрібно для занять?</summary>
-          <p>
-            Комп'ютер або ноутбук із доступом до інтернету. Все програмне забезпечення
-            безкоштовне, допоможу підготувати його перед першим заняттям.
-          </p>
-        </details>
-        <details class="faq__item reveal">
-          <summary>Чи є пробне заняття?</summary>
-          <p>
-            Так, перше заняття - знайомство: оцінюємо рівень, визначаємо напрямок,
-            пробуємо формат. Воно безкоштовне.
-          </p>
-        </details>
-        <details class="faq__item reveal">
-          <summary>Скільки коштують заняття?</summary>
-          <p>
-Разове заняття - 550 грн за 60 хвилин. Оплата пакетом вигідніша:
-            4 заняття - 2000 грн, 8 занять - 3600 грн,
-            повний курс 24 заняття - 9600 грн. Пробне заняття безкоштовне.
-          </p>
-        </details>
-        <details class="faq__item reveal">
-          <summary>А що, як дитині не сподобається?</summary>
-          <p>
-            Це нормально. Пробуємо інший напрямок або темп. Головна мета - щоб дитина
-            отримувала задоволення від навчання, тому завжди прислухаюся до її інтересів.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
+        <div class="sandbox-shell">
+          <!-- PANEL 1: PYTHON -->
+          <div class="sandbox-panel" id="sbPanelPython" role="tabpanel" aria-labelledby="tab-python">
+            <div class="sandbox-deck">
+              <div class="sandbox-code" aria-label="Приклад коду на Python">
+                <div class="sandbox-code__head">
+                  <span>spiral.py</span>
+                  <span>Цикл for та геометрія</span>
+                </div>
+                <pre><code>sides = <span class="code-val" id="pyCodeSides">5</span>
+steps = <span class="code-val" id="pyCodeSteps">24</span>
+angle = <span class="code-val" id="pyCodeAngle">15</span>
 
-  <section class="contact" id="contact">
-    <div class="container contact__inner reveal">
-      <h2 class="contact__title">Готові розпочати?</h2>
-      <p class="contact__text">
-        Напишіть мені - обговоримо напрямок, формат і зручний час першого безкоштовного заняття.
-      </p>
-      <div class="contact__actions">
-        <button class="btn btn--primary btn--lg" data-open-modal>
-          Записатися на заняття
-        </button>
+for i in range(steps):
+    draw_polygon(sides, size=24 + i * 3)
+    turn_right(angle)</code></pre>
+              </div>
+
+              <div class="sandbox-controls">
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="pySides">Сторін у фігурі</label>
+                    <output id="pySidesVal" for="pySides">5</output>
+                  </div>
+                  <input id="pySides" type="range" min="3" max="10" step="1" value="5">
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="pySteps">Кроків у циклі</label>
+                    <output id="pyStepsVal" for="pySteps">24</output>
+                  </div>
+                  <input id="pySteps" type="range" min="6" max="42" step="1" value="24">
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="pyAngle">Кут повороту</label>
+                    <output id="pyAngleVal" for="pyAngle">15°</output>
+                  </div>
+                  <input id="pyAngle" type="range" min="5" max="45" step="1" value="15">
+                </div>
+
+                <div class="sandbox-btn-row">
+                  <button type="button" class="btn btn--primary btn--sm" id="pyAnimateBtn">Намалювати покроково</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="pyResetBtn">Скинути</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sandbox-stage">
+              <div class="stage-head">
+                <span class="stage-title">Результат виконання скрипту</span>
+                <span class="stage-stat" id="pyStageStat">Кроків: 24 · Вершин: 120</span>
+              </div>
+              <div class="stage-canvas stage-canvas--grid">
+                <svg id="pySvg" viewBox="0 0 420 280" role="img" aria-label="Геометричний візерунок, побудований циклом Python">
+                  <g id="pyCanvasGroup"></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: WEB -->
+          <div class="sandbox-panel" id="sbPanelWeb" role="tabpanel" aria-labelledby="tab-web" hidden>
+            <div class="sandbox-deck">
+              <div class="sandbox-code" aria-label="Приклад коду HTML та CSS">
+                <div class="sandbox-code__head">
+                  <span>card.css</span>
+                  <span>Стилізація інтерфейсу</span>
+                </div>
+                <pre><code>.project-card {
+  border-radius: <span class="code-val" id="webCodeRadius">14px</span>;
+  --brand: <span class="code-val" id="webCodeColor">#1D4ED8</span>;
+}
+
+&lt;h3&gt;<span class="code-val" id="webCodeTitle">Мій перший сайт</span>&lt;/h3&gt;</code></pre>
+              </div>
+
+              <div class="sandbox-controls">
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="webTitleInput">Заголовок сторінки</label>
+                  </div>
+                  <input id="webTitleInput" class="sandbox-text-input" type="text" maxlength="32" value="Мій перший сайт" placeholder="Введіть заголовок...">
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="webRadiusInput">Скруглення кутів</label>
+                    <output id="webRadiusVal" for="webRadiusInput">14 px</output>
+                  </div>
+                  <input id="webRadiusInput" type="range" min="0" max="24" step="2" value="14">
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Акцентний колір</span>
+                  </div>
+                  <div class="swatch-group" role="group" aria-label="Вибір акцентного кольору">
+                    <button type="button" class="swatch-btn is-active" data-web-color="#1D4ED8" data-web-label="Кобальт" aria-pressed="true">Кобальт</button>
+                    <button type="button" class="swatch-btn" data-web-color="#059669" data-web-label="Смарагд" aria-pressed="false">Смарагд</button>
+                    <button type="button" class="swatch-btn" data-web-color="#D97706" data-web-label="Бурштин" aria-pressed="false">Бурштин</button>
+                  </div>
+                </div>
+
+                <div class="sandbox-btn-row">
+                  <button type="button" class="btn btn--ghost btn--sm" id="webResetBtn">Скинути</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sandbox-stage">
+              <div class="stage-head">
+                <span class="stage-title">Живий перегляд у браузері</span>
+                <span class="stage-stat" id="webClickStat">Кліків: 0</span>
+              </div>
+              <div class="stage-canvas stage-canvas--web">
+                <div class="web-preview-card" id="webPreviewCard">
+                  <p class="web-preview__kicker">Портфоліо учня · 2026</p>
+                  <h4 class="web-preview__title" id="webPreviewTitle">Мій перший сайт</h4>
+                  <p class="web-preview__text">
+                    Адаптивна верстка, живі стилі CSS та інтерактивна кнопка на JavaScript — результат уже на перших заняттях.
+                  </p>
+                  <div class="web-preview__actions">
+                    <button type="button" class="web-preview__btn" id="webPreviewBtn">Перевірити інтерактив</button>
+                    <span class="web-preview__note" id="webPreviewFeedback">Натисніть кнопку</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: UNITY -->
+          <div class="sandbox-panel" id="sbPanelUnity" role="tabpanel" aria-labelledby="tab-unity" hidden>
+            <div class="sandbox-deck">
+              <div class="sandbox-code" aria-label="Приклад коду C# для Unity">
+                <div class="sandbox-code__head">
+                  <span>PlayerJump.cs</span>
+                  <span>2D-фізика персонажа</span>
+                </div>
+                <pre><code>public float jumpForce = <span class="code-val" id="unityCodeForce">11.0f</span>;
+public float gravity = <span class="code-val" id="unityCodeGravity">18.0f</span>;
+
+void Jump() {
+    rb.velocity = Vector2.up * jumpForce;
+    // Макс. висота: <span class="code-val" id="unityCodeHeight">3.36 м</span>
+}</code></pre>
+              </div>
+
+              <div class="sandbox-controls">
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="unityForce">Сила стрибка (jumpForce)</label>
+                    <output id="unityForceVal" for="unityForce">11 м/с</output>
+                  </div>
+                  <input id="unityForce" type="range" min="6" max="16" step="1" value="11">
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <label for="unityGravity">Гравітація (gravity)</label>
+                    <output id="unityGravityVal" for="unityGravity">18 м/с²</output>
+                  </div>
+                  <input id="unityGravity" type="range" min="10" max="30" step="1" value="18">
+                </div>
+
+                <div class="sandbox-btn-row">
+                  <button type="button" class="btn btn--primary btn--sm" id="unityJumpBtn">Стрибнути</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="unityResetBtn">Скинути</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sandbox-stage">
+              <div class="stage-head">
+                <span class="stage-title">2D-сцена Unity (клікніть для стрибка)</span>
+                <span class="stage-stat" id="unityStageStat">Висота: 3.36 м · Час: 1.22 с</span>
+              </div>
+              <div class="stage-canvas stage-canvas--grid stage-canvas--interactive" id="unityStageTrigger" role="button" tabindex="0" aria-label="Запустити стрибок персонажа на сцені Unity">
+                <svg id="unitySvg" viewBox="0 0 420 260" role="img" aria-label="Симуляція 2D-стрибка персонажа по параболічній траєкторії">
+                  <line x1="24" y1="224" x2="396" y2="224" class="unity-ground"/>
+                  <line x1="24" y1="164" x2="396" y2="164" class="unity-guide"/>
+                  <line x1="24" y1="104" x2="396" y2="104" class="unity-guide"/>
+                  <line x1="24" y1="44" x2="396" y2="44" class="unity-guide"/>
+                  <path id="unityArc" class="unity-arc" d=""/>
+                  <rect x="258" y="168" width="96" height="10" rx="4" class="unity-platform"/>
+                  <g id="unityHero" transform="translate(88, 192)">
+                    <rect x="0" y="0" width="28" height="32" rx="6" class="unity-hero-body"/>
+                    <rect x="15" y="8" width="8" height="6" rx="2" class="unity-hero-visor"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: VIBE CODING -->
+          <div class="sandbox-panel" id="sbPanelVibe" role="tabpanel" aria-labelledby="tab-vibe" hidden>
+            <div class="sandbox-deck">
+              <div class="vibe-presets" role="group" aria-label="Приклади учнівських промптів">
+                <button type="button" class="swatch-btn is-active" data-vibe-preset="timer" aria-pressed="true">Таймер уроку</button>
+                <button type="button" class="swatch-btn" data-vibe-preset="grades" aria-pressed="false">Оцінки 1–12</button>
+                <button type="button" class="swatch-btn" data-vibe-preset="ideas" aria-pressed="false">Ідея проєкту</button>
+              </div>
+
+              <div class="sandbox-code" aria-label="Структурований промпт для ШІ">
+                <div class="sandbox-code__head">
+                  <span>prompt.md</span>
+                  <span>Завдання для AI-асистента</span>
+                </div>
+                <pre><code id="vibePromptText"></code></pre>
+              </div>
+
+              <div class="vibe-explain-wrap">
+                <button type="button" class="syllabus-toggle" id="vibeExplainBtn" aria-expanded="false" aria-controls="vibeExplainBox">
+                  <span>Як учень перевіряє згенерований код</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <p class="vibe-explain-text" id="vibeExplainBox" hidden></p>
+              </div>
+            </div>
+
+            <div class="sandbox-stage">
+              <div class="stage-head">
+                <span class="stage-title">Готовий робочий міні-віджет</span>
+                <span class="stage-stat" id="vibeStageLabel">Таймер концентрації</span>
+              </div>
+
+              <div class="stage-canvas stage-canvas--vibe">
+                <!-- Widget 1: Study Timer -->
+                <div class="vibe-widget" id="vibeWidgetTimer">
+                  <div class="timer-display" id="vibeTimerDisplay">25:00</div>
+                  <p class="vibe-widget__hint" id="vibeTimerStatus">Готовий до старту · Фокус-сесія</p>
+                  <div class="sandbox-btn-row sandbox-btn-row--center">
+                    <button type="button" class="btn btn--primary btn--sm" id="vibeTimerToggle">Старт</button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="vibeTimerReset">Скинути</button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="vibeTimerMode">5 хв перерва</button>
+                  </div>
+                </div>
+
+                <!-- Widget 2: 12-point Grade Converter -->
+                <div class="vibe-widget" id="vibeWidgetGrades" hidden>
+                  <div class="control-row">
+                    <div class="control-label">
+                      <label for="vibeGradeInput">Шкільний бал (1–12)</label>
+                      <output id="vibeGradeVal" for="vibeGradeInput">10</output>
+                    </div>
+                    <input id="vibeGradeInput" type="range" min="1" max="12" step="1" value="10">
+                  </div>
+                  <div class="grade-result" id="vibeGradeResult">
+                    <span class="grade-result__level" id="vibeGradeLevel">Високий рівень · ECTS A</span>
+                    <p class="vibe-widget__hint" id="vibeGradeDesc">Впевнене володіння матеріалом і самостійне вирішення задач.</p>
+                  </div>
+                </div>
+
+                <!-- Widget 3: Project Idea Generator -->
+                <div class="vibe-widget" id="vibeWidgetIdeas" hidden>
+                  <p class="vibe-idea__tag" id="vibeIdeaMeta">Python · 4–6 занять</p>
+                  <h4 class="vibe-idea__title" id="vibeIdeaTitle">Трекер домашніх завдань у Telegram</h4>
+                  <p class="vibe-widget__hint" id="vibeIdeaDesc">Бот нагадує про дедлайни контрольних і допомагає розподілити підготовку на тиждень.</p>
+                  <div class="sandbox-btn-row sandbox-btn-row--center">
+                    <button type="button" class="btn btn--primary btn--sm" id="vibeIdeaNext">Згенерувати іншу ідею</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARENT TRUST & CONVERSION BAR -->
+          <div class="sandbox-footer" aria-live="polite">
+            <dl class="sandbox-facts">
+              <div>
+                <dt>Що розвиває вправа</dt>
+                <dd id="sbParentSkill">Алгоритмічне мислення, цикли та геометричну логіку</dd>
+              </div>
+              <div>
+                <dt>Результат на 1-му уроці</dt>
+                <dd id="sbParentFirst">Учень сам напише перший скрипт і побачить візуальний результат</dd>
+              </div>
+              <div>
+                <dt>Рекомендований вік</dt>
+                <dd id="sbParentAge">Від 10 років · Можна з нуля</dd>
+              </div>
+            </dl>
+
+            <button
+              type="button"
+              class="btn btn--primary"
+              id="sbBookBtn"
+              data-open-modal
+              data-direction="Python"
+              data-plan="Пробне заняття (0 грн)"
+            >
+              Спробувати Python безкоштовно
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="slots">
-        <span class="slots__dot" aria-hidden="true"></span>
-        Цього тижня лишилось <strong>2 вільні слоти</strong>
+    </section>
+
+    <!-- 6. PRICING -->
+    <section class="section section--alt" id="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker">Прозора вартість</p>
+          <h2 class="section__title" id="pricingTitle">Тарифи та пакети занять</h2>
+          <p class="section__sub">
+            Почніть із безкоштовного пробного уроку. Оплата пакетом дозволяє заощадити до 27% на кожному занятті.
+          </p>
+        </div>
+
+        <!-- Dedicated Trial Entry Strip -->
+        <article class="trial-strip">
+          <div class="trial-strip__info">
+            <p class="price-card__tag price-card__tag--accent">Перший крок перед будь-яким пакетом</p>
+            <h3 class="trial-strip__title">Безкоштовне пробне заняття · 60 хв</h3>
+            <p class="trial-strip__text">
+              Знайомство, підбір напрямку під інтереси дитини та перша практика з кодом — оплата лише якщо формат підійде.
+            </p>
+          </div>
+          <div class="trial-strip__action">
+            <div class="trial-strip__price">
+              <span class="price-card__num">0</span>
+              <span class="price-card__unit">грн</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-open-modal
+              data-plan="Пробне заняття (0 грн)"
+            >
+              Записатися на пробне
+            </button>
+          </div>
+        </article>
+
+        <!-- Unified Included Value Strip -->
+        <div class="pricing-included" aria-labelledby="pricingIncludedTitle">
+          <p class="pricing-included__title" id="pricingIncludedTitle">
+            Входить у кожне заняття — незалежно від обраного тарифу
+          </p>
+          <ul class="pricing-included__list">
+            <li>Індивідуальний формат 1:1 (60 хв, Meet або Zoom)</li>
+            <li>Домашні завдання з перевіркою та розбором коду</li>
+            <li>Підтримка в Telegram між заняттями</li>
+            <li>Ведення до результату й зворотний зв'язок для батьків</li>
+          </ul>
+        </div>
+
+        <!-- 3 Paid Packages Grid -->
+        <div class="pricing-grid">
+          <article class="price-card">
+            <p class="price-card__tag">Гнучкий старт</p>
+            <h3 class="price-card__name">Разове заняття</h3>
+            <div class="price-card__pricing">
+              <div class="price-card__amount">
+                <span class="price-card__num">550</span>
+                <span class="price-card__unit">грн</span>
+              </div>
+              <p class="price-card__per"><strong>550 грн/урок</strong> · базова вартість</p>
+            </div>
+            <p class="price-card__desc">
+              Зручно, щоб спробувати комфортний ритм без оплати наперед — сплачуєте окремо за кожен проведений урок.
+            </p>
+            <button
+              type="button"
+              class="btn btn--ghost price-card__btn"
+              data-open-modal
+              data-plan="Разове заняття (550 грн)"
+            >
+              Обрати разове
+            </button>
+          </article>
+
+          <article class="price-card">
+            <p class="price-card__tag">Економія 200 грн</p>
+            <h3 class="price-card__name">Пакет 4 заняття</h3>
+            <div class="price-card__pricing">
+              <div class="price-card__amount">
+                <span class="price-card__num">2 000</span>
+                <span class="price-card__unit">грн</span>
+                <del class="price-card__old" aria-label="Базова вартість 2 200 гривень">2 200 грн</del>
+              </div>
+              <p class="price-card__per"><strong>500 грн/урок</strong> · −9% від базової ціни</p>
+            </div>
+            <p class="price-card__desc">
+              Оптимальний варіант для оплати невеликими кроками — зручно планувати на місяць уперед та заощаджувати.
+            </p>
+            <button
+              type="button"
+              class="btn btn--ghost price-card__btn"
+              data-open-modal
+              data-plan="Пакет 4 заняття (2000 грн)"
+            >
+              Обрати 4 заняття
+            </button>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <p class="price-card__tag price-card__tag--accent">Найпопулярніший вибір · Економія 800 грн</p>
+            <h3 class="price-card__name">Пакет 8 занять</h3>
+            <div class="price-card__pricing">
+              <div class="price-card__amount">
+                <span class="price-card__num">3 600</span>
+                <span class="price-card__unit">грн</span>
+                <del class="price-card__old" aria-label="Базова вартість 4 400 гривень">4 400 грн</del>
+              </div>
+              <p class="price-card__per"><strong>450 грн/урок</strong> · −18% від базової ціни</p>
+            </div>
+            <p class="price-card__desc">
+              Найкращий баланс вигоди й системності: стабільний розклад, відчутний прогрес у проєктах та помітна економія.
+            </p>
+            <button
+              type="button"
+              class="btn btn--primary price-card__btn"
+              data-open-modal
+              data-plan="Пакет 8 занять (3600 грн)"
+            >
+              Обрати 8 занять
+            </button>
+          </article>
+        </div>
+
+        <!-- Full Course Horizontal Banner -->
+        <article class="course-banner">
+          <div class="course-banner__info">
+            <p class="price-card__tag price-card__tag--accent">Найвигідніша ціна · Економія 3 600 грн (−27%)</p>
+            <h3 class="course-banner__title">Повний курс: 24 заняття</h3>
+            <p class="course-banner__desc">
+              Системне проходження обраного напрямку від старту до власного завершеного проєкту у портфоліо за найнижчою вартістю одного уроку.
+            </p>
+          </div>
+          <div class="course-banner__buy">
+            <div class="price-card__pricing price-card__pricing--banner">
+              <div class="price-card__amount">
+                <span class="price-card__num">9 600</span>
+                <span class="price-card__unit">грн</span>
+                <del class="price-card__old" aria-label="Базова вартість 13 200 гривень">13 200 грн</del>
+              </div>
+              <p class="price-card__per"><strong>400 грн/урок</strong> · максимальна вигода</p>
+            </div>
+            <button
+              type="button"
+              class="btn btn--primary btn--lg"
+              data-open-modal
+              data-plan="Повний курс 24 заняття (9600 грн)"
+            >
+              Записатися на курс
+            </button>
+          </div>
+        </article>
+
+        <!-- Risk-Reversal Guarantees Strip -->
+        <dl class="pricing-guarantees" aria-label="Умови оплати та гарантії">
+          <div class="pricing-guarantee">
+            <dt>Оплата лише після пробного</dt>
+            <dd>Спочатку дитина знайомиться з форматом за 0 грн — без передоплати й зобов'язань.</dd>
+          </div>
+          <div class="pricing-guarantee">
+            <dt>Перенесення за 4 години без втрат</dt>
+            <dd>Якщо плани змінилися, попередьте заздалегідь — просто підберемо інший зручний час.</dd>
+          </div>
+          <div class="pricing-guarantee">
+            <dt>Уроки не згоряють</dt>
+            <dd>Усі оплачені заняття зберігаються за учнем на час канікул, поїздок чи лікарняного.</dd>
+          </div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 7. REVIEWS -->
+    <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="kicker">Зворотний зв'язок</p>
+            <h2 class="section__title" id="reviewsTitle">Відгуки учнів та батьків</h2>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="revPrev" aria-label="Попередній відгук">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="revNext" aria-label="Наступний відгук">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-track" id="revTrack" tabindex="0" aria-label="Стрічка відгуків">
+          <article class="review-card">
+            <p class="review-card__text">
+              «Син чекає на кожне заняття. Почали з нуля, а за пів року дитина вже самостійно робить прості ігри на Python. Дуже раді, що знайшли Василя.»
+            </p>
+            <footer class="review-card__author">
+              <strong>Оксана</strong>
+              <span>Мама учня, 11 років · Python</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__text">
+              «Василь усе пояснює просто і без зайвої термінології. Навіть складні теми стають зрозумілими. Заняття проходять цікаво, майже як гра.»
+            </p>
+            <footer class="review-card__author">
+              <strong>Дмитро</strong>
+              <span>Учень, 13 років · Програмування</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__text">
+              «Донька навчається робити сайти. Дуже подобається, що є домашні завдання і викладач завжди на зв'язку в Telegram, якщо виникають питання.»
+            </p>
+            <footer class="review-card__author">
+              <strong>Наталія</strong>
+              <span>Мама учениці, 14 років · Веб-розробка</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__text">
+              «Пройшли квіз на сайті, син сам обрав веб-розробку. Василь зумів втримати цей інтерес — тепер дитина робить власні сайти із задоволенням.»
+            </p>
+            <footer class="review-card__author">
+              <strong>Ольга</strong>
+              <span>Мама учня, 10 років · Веб-розробка</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__text">
+              «Брав уроки Unity і зробив гру про космос, яку показував друзям у школі. Це більше, ніж просто уроки — це реальна впевненість у своїх силах.»
+            </p>
+            <footer class="review-card__author">
+              <strong>Максим</strong>
+              <span>Учень, 12 років · Ігри на Unity</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="reviews-dots" id="revDots" role="tablist" aria-label="Перехід до відгуку"></div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="section section--alt" id="faq" aria-labelledby="faqTitle">
+      <div class="container container--narrow">
+        <div class="section__head section__head--center">
+          <p class="kicker">Відповіді для батьків</p>
+          <h2 class="section__title" id="faqTitle">Часті запитання</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>З якого віку можна починати вчитися?</summary>
+            <p>
+              Залежить від напрямку: Python та логіку зазвичай починають з 10 років, ігри на Unity — з 11,
+              веб-розробку — з 12, вайб кодинг — з 13. Остаточно готовність дитини визначаємо на безкоштовному пробному занятті.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Що потрібно для занять?</summary>
+            <p>
+              Комп'ютер або ноутбук із доступом до інтернету та мікрофоном. Усе необхідне програмне забезпечення
+              безкоштовне — я допомагаю встановити його ще до першого уроку.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Як проходить безкоштовне пробне заняття?</summary>
+            <p>
+              Це повноцінна онлайн-зустріч-знайомство: спілкуємося з дитиною та батьками, визначаємо інтереси й рівень,
+              пробуємо написати перші рядки коду та узгоджуємо індивідуальний план.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Скільки коштують заняття?</summary>
+            <p>
+              Разове заняття 60 хвилин коштує 550 грн. Оплата пакетом вигідніша: 4 заняття — 2 000 грн (500 грн/урок),
+              8 занять — 3 600 грн (450 грн/урок), повний курс 24 заняття — 9 600 грн (400 грн/урок). Перше пробне заняття безкоштовне.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Як батьки дізнаються про прогрес дитини?</summary>
+            <p>
+              Я регулярно ділюся зворотним зв'язком у Telegram, показую виконані завдання й готові міні-проєкти,
+              а в пакетах від 8 занять готую структурований проміжний звіт про досягнення та подальший план.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>А що, якщо дитині не підійде обраний напрямок?</summary>
+            <p>
+              Це абсолютно нормально. Ми без стресу змінюємо напрямок, темп або формат завдань — головне,
+              щоб дитина відчувала цікавість і бачила власний результат.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CLOSING CTA -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container container--narrow contact__inner">
+        <p class="kicker">Перший урок — безкоштовно</p>
+        <h2 class="contact__title" id="contactTitle">Готові розпочати навчання?</h2>
+        <p class="contact__text">
+          Залиште коротку заявку — система сформує готове повідомлення для Telegram, і ми узгодимо зручний час знайомства.
+        </p>
+        <div class="contact__actions">
+          <button
+            type="button"
+            class="btn btn--primary btn--lg"
+            data-open-modal
+            data-plan="Пробне заняття (0 грн)"
+          >
+            Записатися на безкоштовне заняття
+          </button>
+          <a
+            href="https://t.me/tsyupro"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost btn--lg"
+          >
+            Написати в Telegram (@tsyupro)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <span>© 2026 Цюпер Василь</span>
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <a href="#top" class="nav__brand">
+            <span class="nav__mark" aria-hidden="true">ВЦ</span>
+            <span>Цюпер Василь</span>
+          </a>
+          <p class="footer__tagline">
+            Індивідуальні онлайн-заняття з програмування для школярів 10–17 років.
+          </p>
+        </div>
+
+        <dl class="footer__info" aria-label="Умови та контакти">
+          <div class="footer__info-item">
+            <dt>Графік</dt>
+            <dd>Пн–Сб · 10:00–20:00</dd>
+          </div>
+          <div class="footer__info-item">
+            <dt>Формат</dt>
+            <dd>Google Meet / Zoom · 1:1</dd>
+          </div>
+          <div class="footer__info-item">
+            <dt>Зв'язок</dt>
+            <dd>
+              <a
+                href="https://t.me/tsyupro"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer__tg-link"
+              >
+                Telegram (@tsyupro)
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="footer__actions">
+          <button
+            type="button"
+            class="footer__top-btn"
+            id="scrollTopBtn"
+            aria-label="Повернутися вгору"
+            title="Вгору"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 19V5m0 0-6 6m6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Цюпер Василь · Онлайн-репетитор програмування</span>
+        <span class="footer__region">Україна · Онлайн по всьому світу</span>
+      </div>
     </div>
   </footer>
 
-  <button class="to-top" id="toTop" aria-label="Вгору">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-      <path d="M12 20V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </button>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">Повідомлення скопійовано</div>
-
-  <div class="modal" id="bookingModal" aria-hidden="true">
-    <div class="modal__overlay" data-close></div>
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="bookingModal" hidden aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal__close" data-close aria-label="Закрити">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрити вікно запису">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
         </svg>
       </button>
-      <h3 class="modal__title" id="modalTitle">Записатися на заняття</h3>
-      <p class="modal__sub">Заповніть форму - я зв'яжуся з вами в Telegram і підтверджу час.</p>
-      <form id="bookForm" class="form" novalidate>
-        <label class="form__field">
-          Ваше ім'я
-          <input type="text" name="name" required maxlength="60" placeholder="Оксана">
-        </label>
-        <label class="form__field">
-          Вік дитини
-          <input type="number" name="age" min="7" max="18" step="1" required placeholder="11">
-        </label>
-        <label class="form__field">
-          Напрямок
-          <select name="direction" required>
-            <option value="">Оберіть напрямок</option>
-<option>Python</option>
-            <option>Веб-розробка</option>
-            <option>Ігри на Unity</option>
-            <option>Вайб кодинг</option>
-            <option>Не визначились, потрібна порада</option>
-          </select>
-        </label>
-        <label class="form__field">
-          Коментар
-          <textarea name="comment" rows="3" maxlength="500" placeholder="Зручний час для заняття..."></textarea>
-        </label>
-        <button class="btn btn--primary btn--lg form__submit" type="submit">Записатися</button>
-        <p class="form__hint">
-          Після натискання з'явиться готове повідомлення - залишиться тільки вставити його в чат.
+
+      <div id="bookingFormView">
+        <p class="kicker">Запис у Telegram</p>
+        <h3 class="modal__title" id="modalTitle">Записатися на заняття</h3>
+        <p class="modal__sub">
+          Заповніть 3 короткі поля — сформуємо готове повідомлення для чату з викладачем.
         </p>
-      </form>
+
+        <form id="bookForm" class="form" novalidate>
+          <div class="form__field">
+            <label for="fieldName">Ваше ім'я</label>
+            <input id="fieldName" type="text" name="name" required maxlength="60" autocomplete="name" placeholder="Наприклад, Оксана">
+            <span class="form__error" id="errName" role="alert"></span>
+          </div>
+
+          <div class="form__row">
+            <div class="form__field">
+              <label for="fieldAge">Вік дитини</label>
+              <input id="fieldAge" type="number" name="age" min="8" max="18" step="1" required placeholder="12">
+              <span class="form__error" id="errAge" role="alert"></span>
+            </div>
+
+            <div class="form__field">
+              <label for="fieldDirection">Напрямок</label>
+              <select id="fieldDirection" name="direction" required>
+                <option value="">Оберіть напрямок</option>
+                <option value="Python">Python</option>
+                <option value="Веб-розробка">Веб-розробка</option>
+                <option value="Ігри на Unity">Ігри на Unity</option>
+                <option value="Вайб кодинг">Вайб кодинг</option>
+                <option value="Не визначились, потрібна порада">Потрібна порада</option>
+              </select>
+              <span class="form__error" id="errDirection" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form__field">
+            <label for="fieldPlan">Тариф або формат</label>
+            <select id="fieldPlan" name="plan">
+              <option value="Пробне заняття (0 грн)">Пробне заняття — 0 грн</option>
+              <option value="Разове заняття (550 грн)">Разове заняття — 550 грн</option>
+              <option value="Пакет 4 заняття (2000 грн)">Пакет 4 заняття — 2 000 грн</option>
+              <option value="Пакет 8 занять (3600 грн)">Пакет 8 занять — 3 600 грн</option>
+              <option value="Повний курс 24 заняття (9600 грн)">Повний курс 24 заняття — 9 600 грн</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label for="fieldComment">Коментар (необов'язково)</label>
+            <textarea id="fieldComment" name="comment" rows="2" maxlength="400" placeholder="Зручні дні, рівень дитини або запитання..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg form__submit">
+            Сформувати заявку для Telegram
+          </button>
+        </form>
+      </div>
+
+      <div id="bookingReadyView" hidden aria-live="polite">
+        <p class="kicker">Заявка готова</p>
+        <h3 class="modal__title">Надішліть повідомлення в Telegram</h3>
+        <p class="modal__sub">
+          Натисніть кнопку нижче — чат із @tsyupro відкриється з уже підставленим текстом.
+        </p>
+
+        <pre class="message-preview" id="telegramPreview"></pre>
+
+        <div class="ready-actions">
+          <a
+            id="telegramOpenLink"
+            href="https://t.me/tsyupro"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--lg"
+          >
+            Відкрити в Telegram
+          </a>
+          <button type="button" class="btn btn--ghost" id="copyBookingText">
+            Скопіювати текст
+          </button>
+          <button type="button" class="btn-link" id="editBookingBtn">
+            Змінити дані заявки
+          </button>
+        </div>
+      </div>
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/script.js"></script>
 </body>
