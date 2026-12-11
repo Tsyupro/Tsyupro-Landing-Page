@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tsyupro.github.io/Tsyupro-Landing-Page/sitemap.xml
+Sitemap: https://tsyupro.pp.ua/sitemap.xml
