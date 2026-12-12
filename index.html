@@ -7,6 +7,7 @@
   <meta name="description" content="Онлайн-репетитор програмування 1:1 для школярів 10–17 років: Python, веб, Unity та вайб кодинг. Заняття від 400 грн, перший урок — 0 грн.">
   <meta name="author" content="Цюпер Василь">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#F8FAFC" id="metaThemeColor">
 
   <link rel="canonical" href="https://tsyupro.pp.ua/">
@@ -35,8 +36,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261212">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=20261212-2">
 
   <script>
     (function () {
@@ -404,7 +406,7 @@
     <div class="nav__mask" id="navMask" aria-hidden="true"></div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- 1. HERO -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container">
@@ -448,6 +450,7 @@
                   role="tab"
                   aria-selected="true"
                   aria-controls="heroCodePanel"
+                  tabindex="0"
                   data-hero-track="python"
                 >
                   snake.py
@@ -459,6 +462,7 @@
                   role="tab"
                   aria-selected="false"
                   aria-controls="heroCodePanel"
+                  tabindex="-1"
                   data-hero-track="web"
                 >
                   card.html
@@ -470,6 +474,7 @@
                   role="tab"
                   aria-selected="false"
                   aria-controls="heroCodePanel"
+                  tabindex="-1"
                   data-hero-track="unity"
                 >
                   jump.cs
@@ -481,6 +486,7 @@
                   role="tab"
                   aria-selected="false"
                   aria-controls="heroCodePanel"
+                  tabindex="-1"
                   data-hero-track="vibe"
                 >
                   bot.prompt
@@ -490,15 +496,15 @@
             </div>
 
             <div class="hero-showcase__body" id="heroCodePanel" role="tabpanel" aria-labelledby="heroTabPython">
-              <pre class="hero-showcase__code"><code id="heroCodeLines"><span class="code-line"><span class="code-ln">1</span><span class="code-src"><span class="tok-kw">def</span> <span class="tok-fn">collect_coin</span>(score, combo):</span></span>
-<span class="code-line"><span class="code-ln">2</span><span class="code-src">    bonus = <span class="tok-num">10</span> * combo</span></span>
-<span class="code-line"><span class="code-ln">3</span><span class="code-src">    <span class="tok-kw">return</span> score + bonus</span></span>
-<span class="code-line"><span class="code-ln">4</span><span class="code-src"></span></span>
-<span class="code-line"><span class="code-ln">5</span><span class="code-src">score = <span class="tok-fn">collect_coin</span>(<span class="tok-num">90</span>, combo=<span class="tok-num">3</span>)</span></span>
-<span class="code-line"><span class="code-ln">6</span><span class="code-src"><span class="tok-kw">if</span> score &gt;= <span class="tok-num">100</span>:</span></span>
-<span class="code-line"><span class="code-ln">7</span><span class="code-src">    <span class="tok-fn">print</span>(<span class="tok-str">f"Рівень 3 · Бали: {score}"</span>)</span></span></code></pre>
+              <pre class="hero-showcase__code"><code id="heroCodeLines"><span class="code-line"><span class="code-ln" aria-hidden="true">1</span><span class="code-src"><span class="tok-kw">def</span> <span class="tok-fn">collect_coin</span>(score, combo):</span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">2</span><span class="code-src">    bonus = <span class="tok-num">10</span> * combo</span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">3</span><span class="code-src">    <span class="tok-kw">return</span> score + bonus</span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">4</span><span class="code-src"></span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">5</span><span class="code-src">score = <span class="tok-fn">collect_coin</span>(<span class="tok-num">90</span>, combo=<span class="tok-num">3</span>)</span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">6</span><span class="code-src"><span class="tok-kw">if</span> score &gt;= <span class="tok-num">100</span>:</span></span>
+<span class="code-line"><span class="code-ln" aria-hidden="true">7</span><span class="code-src">    <span class="tok-fn">print</span>(<span class="tok-str">f"Рівень 3 · Бали: {score}"</span>)</span></span></code></pre>
 
-              <div class="hero-showcase__output" aria-live="polite">
+              <div class="hero-showcase__output" id="heroOutputBox" aria-live="off">
                 <div class="hero-showcase__output-head">
                   <span class="hero-showcase__output-label" id="heroOutputLabel">Результат запуску</span>
                   <span class="hero-showcase__output-meta" id="heroOutputMeta">Перше заняття · 10+ років</span>
@@ -890,10 +896,10 @@
           </div>
 
           <div class="filter-bar sandbox-tabs" role="tablist" aria-label="Напрямок пісочниці">
-            <button type="button" class="filter-btn is-active" role="tab" id="tab-python" aria-selected="true" aria-controls="sbPanelPython" data-sandbox-tab="python">Python</button>
-            <button type="button" class="filter-btn" role="tab" id="tab-web" aria-selected="false" aria-controls="sbPanelWeb" data-sandbox-tab="web">Веб-розробка</button>
-            <button type="button" class="filter-btn" role="tab" id="tab-unity" aria-selected="false" aria-controls="sbPanelUnity" data-sandbox-tab="unity">Ігри на Unity</button>
-            <button type="button" class="filter-btn" role="tab" id="tab-vibe" aria-selected="false" aria-controls="sbPanelVibe" data-sandbox-tab="vibe">Вайб кодинг</button>
+            <button type="button" class="filter-btn is-active" role="tab" id="tab-python" aria-selected="true" aria-controls="sbPanelPython" tabindex="0" data-sandbox-tab="python">Python</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-web" aria-selected="false" aria-controls="sbPanelWeb" tabindex="-1" data-sandbox-tab="web">Веб-розробка</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-unity" aria-selected="false" aria-controls="sbPanelUnity" tabindex="-1" data-sandbox-tab="unity">Ігри на Unity</button>
+            <button type="button" class="filter-btn" role="tab" id="tab-vibe" aria-selected="false" aria-controls="sbPanelVibe" tabindex="-1" data-sandbox-tab="vibe">Вайб кодинг</button>
           </div>
         </div>
 
@@ -997,9 +1003,9 @@ for i in range(steps):
                     <span>Акцентний колір</span>
                   </div>
                   <div class="swatch-group" role="group" aria-label="Вибір акцентного кольору">
-                    <button type="button" class="swatch-btn is-active" data-web-color="#1D4ED8" data-web-label="Кобальт" aria-pressed="true">Кобальт</button>
-                    <button type="button" class="swatch-btn" data-web-color="#059669" data-web-label="Смарагд" aria-pressed="false">Смарагд</button>
-                    <button type="button" class="swatch-btn" data-web-color="#D97706" data-web-label="Бурштин" aria-pressed="false">Бурштин</button>
+                    <button type="button" class="swatch-btn is-active" data-web-color="#1D4ED8" data-web-palette="cobalt" data-web-label="Кобальт" aria-pressed="true">Кобальт</button>
+                    <button type="button" class="swatch-btn" data-web-color="#047857" data-web-palette="emerald" data-web-label="Смарагд" aria-pressed="false">Смарагд</button>
+                    <button type="button" class="swatch-btn" data-web-color="#B45309" data-web-palette="amber" data-web-label="Бурштин" aria-pressed="false">Бурштин</button>
                   </div>
                 </div>
 
@@ -1015,7 +1021,7 @@ for i in range(steps):
                 <span class="stage-stat" id="webClickStat">Кліків: 0</span>
               </div>
               <div class="stage-canvas stage-canvas--web">
-                <div class="web-preview-card" id="webPreviewCard">
+                <div class="web-preview-card" id="webPreviewCard" data-palette="cobalt">
                   <p class="web-preview__kicker">Портфоліо учня · 2026</p>
                   <h4 class="web-preview__title" id="webPreviewTitle">Мій перший сайт</h4>
                   <p class="web-preview__text">
@@ -1023,7 +1029,7 @@ for i in range(steps):
                   </p>
                   <div class="web-preview__actions">
                     <button type="button" class="web-preview__btn" id="webPreviewBtn">Перевірити інтерактив</button>
-                    <span class="web-preview__note" id="webPreviewFeedback">Натисніть кнопку</span>
+                    <span class="web-preview__note" id="webPreviewFeedback" aria-live="polite">Натисніть кнопку</span>
                   </div>
                 </div>
               </div>
@@ -1131,7 +1137,7 @@ void Jump() {
                 <!-- Widget 1: Study Timer -->
                 <div class="vibe-widget" id="vibeWidgetTimer">
                   <div class="timer-display" id="vibeTimerDisplay">25:00</div>
-                  <p class="vibe-widget__hint" id="vibeTimerStatus">Готовий до старту · Фокус-сесія</p>
+                  <p class="vibe-widget__hint" id="vibeTimerStatus" aria-live="polite">Готовий до старту · Фокус-сесія</p>
                   <div class="sandbox-btn-row sandbox-btn-row--center">
                     <button type="button" class="btn btn--primary btn--sm" id="vibeTimerToggle">Старт</button>
                     <button type="button" class="btn btn--ghost btn--sm" id="vibeTimerReset">Скинути</button>
@@ -1168,7 +1174,7 @@ void Jump() {
           </div>
 
           <!-- PARENT TRUST & CONVERSION BAR -->
-          <div class="sandbox-footer" aria-live="polite">
+          <div class="sandbox-footer">
             <dl class="sandbox-facts">
               <div>
                 <dt>Що розвиває вправа</dt>
@@ -1617,20 +1623,20 @@ void Jump() {
         <form id="bookForm" class="form" novalidate>
           <div class="form__field">
             <label for="fieldName">Ваше ім'я</label>
-            <input id="fieldName" type="text" name="name" required maxlength="60" autocomplete="name" placeholder="Наприклад, Оксана">
+            <input id="fieldName" type="text" name="name" required maxlength="60" autocomplete="name" aria-describedby="errName" placeholder="Наприклад, Оксана">
             <span class="form__error" id="errName" role="alert"></span>
           </div>
 
           <div class="form__row">
             <div class="form__field">
               <label for="fieldAge">Вік дитини</label>
-              <input id="fieldAge" type="number" name="age" min="8" max="18" step="1" required placeholder="12">
+              <input id="fieldAge" type="number" name="age" min="8" max="18" step="1" required aria-describedby="errAge" placeholder="12">
               <span class="form__error" id="errAge" role="alert"></span>
             </div>
 
             <div class="form__field">
               <label for="fieldDirection">Напрямок</label>
-              <select id="fieldDirection" name="direction" required>
+              <select id="fieldDirection" name="direction" required aria-describedby="errDirection">
                 <option value="">Оберіть напрямок</option>
                 <option value="Python">Python</option>
                 <option value="Веб-розробка">Веб-розробка</option>
@@ -1696,6 +1702,6 @@ void Jump() {
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/script.js?v=20261212" defer></script>
+  <script src="js/script.js?v=20261212-2" defer></script>
 </body>
 </html>

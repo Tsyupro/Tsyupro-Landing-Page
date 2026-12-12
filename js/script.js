@@ -55,8 +55,14 @@
     if (!navLinks) return;
     if (mobileMenuMq.matches) {
       navLinks.setAttribute("aria-hidden", String(!open));
+      if ("inert" in navLinks) {
+        navLinks.inert = !open;
+      }
     } else {
       navLinks.removeAttribute("aria-hidden");
+      if ("inert" in navLinks) {
+        navLinks.inert = false;
+      }
     }
   }
 
@@ -132,6 +138,12 @@
   }
 
   let scrollRafId = null;
+  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  function recalcScrollBounds() {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    scheduleHeaderUpdate();
+  }
 
   function updateHeaderOnScroll() {
     scrollRafId = null;
@@ -142,8 +154,7 @@
     }
 
     if (navProgress) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      const ratio = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, scrollY / cachedMaxScroll)) : 0;
       navProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
@@ -159,7 +170,11 @@
   }
 
   window.addEventListener("scroll", scheduleHeaderUpdate, { passive: true });
-  window.addEventListener("resize", scheduleHeaderUpdate, { passive: true });
+  window.addEventListener("resize", recalcScrollBounds, { passive: true });
+  if ("ResizeObserver" in window && document.body) {
+    const bodyResizeObserver = new ResizeObserver(recalcScrollBounds);
+    bodyResizeObserver.observe(document.body);
+  }
   updateHeaderOnScroll();
 
   if ("IntersectionObserver" in window && spyTargets.length) {
@@ -209,6 +224,7 @@
     const heroCodePanel = document.getElementById("heroCodePanel");
     const heroCodeLang = document.getElementById("heroCodeLang");
     const heroCodeLines = document.getElementById("heroCodeLines");
+    const heroOutputBox = document.getElementById("heroOutputBox");
     const heroOutputLabel = document.getElementById("heroOutputLabel");
     const heroOutputMeta = document.getElementById("heroOutputMeta");
     const heroOutputBody = document.getElementById("heroOutputBody");
@@ -356,10 +372,14 @@
     let userLockedShowcase = false;
     let switchTimer = null;
 
-    function renderHeroTrack(key, animate) {
+    function renderHeroTrack(key, animate, fromUser = false) {
       const track = heroTracks[key];
       if (!track || !heroCodeLines || !heroOutputBody) return;
       activeHeroKey = key;
+
+      if (heroOutputBox) {
+        heroOutputBox.setAttribute("aria-live", fromUser ? "polite" : "off");
+      }
 
       heroTabs.forEach((tab) => {
         const isCurrent = tab.dataset.heroTrack === key;
@@ -382,6 +402,7 @@
 
           const lnEl = document.createElement("span");
           lnEl.className = "code-ln";
+          lnEl.setAttribute("aria-hidden", "true");
           lnEl.textContent = String(idx + 1);
 
           const srcEl = document.createElement("span");
@@ -429,7 +450,7 @@
       if (prefersReducedMotion || userLockedShowcase || autoRotateTimer) return;
       autoRotateTimer = window.setInterval(() => {
         const nextIdx = (heroTrackOrder.indexOf(activeHeroKey) + 1) % heroTrackOrder.length;
-        renderHeroTrack(heroTrackOrder[nextIdx], true);
+        renderHeroTrack(heroTrackOrder[nextIdx], true, false);
       }, 5000);
     }
 
@@ -437,7 +458,7 @@
       tab.addEventListener("click", () => {
         userLockedShowcase = true;
         stopHeroAutoRotate();
-        renderHeroTrack(tab.dataset.heroTrack, true);
+        renderHeroTrack(tab.dataset.heroTrack, true, true);
       });
 
       tab.addEventListener("keydown", (e) => {
@@ -451,7 +472,7 @@
           userLockedShowcase = true;
           stopHeroAutoRotate();
           heroTabs[nextIndex].focus();
-          renderHeroTrack(heroTabs[nextIndex].dataset.heroTrack, true);
+          renderHeroTrack(heroTabs[nextIndex].dataset.heroTrack, true, true);
         }
       });
     });
@@ -706,6 +727,7 @@
         const active = t.dataset.sandboxTab === key;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
+        t.tabIndex = active ? 0 : -1;
       });
 
       Object.values(sandboxMeta).forEach((m) => {
@@ -723,9 +745,23 @@
       }
     };
 
-    sandboxTabs.forEach((tab) => {
+    const sandboxTabList = Array.from(sandboxTabs);
+    sandboxTabList.forEach((tab, index) => {
       tab.addEventListener("click", () => {
         activateSandboxTrack(tab.dataset.sandboxTab);
+      });
+
+      tab.addEventListener("keydown", (e) => {
+        let nextIndex = null;
+        if (e.key === "ArrowRight") nextIndex = (index + 1) % sandboxTabList.length;
+        if (e.key === "ArrowLeft") nextIndex = (index - 1 + sandboxTabList.length) % sandboxTabList.length;
+        if (e.key === "Home") nextIndex = 0;
+        if (e.key === "End") nextIndex = sandboxTabList.length - 1;
+        if (nextIndex !== null) {
+          e.preventDefault();
+          sandboxTabList[nextIndex].focus();
+          activateSandboxTrack(sandboxTabList[nextIndex].dataset.sandboxTab);
+        }
       });
     });
 
@@ -850,6 +886,7 @@
 
     if (webTitleInput && webRadiusInput && webPreviewCard) {
       let webColor = "#1D4ED8";
+      let webPalette = "cobalt";
       let webClicks = 0;
 
       function renderWeb() {
@@ -861,8 +898,8 @@
         webCodeColor.textContent = webColor;
         webCodeTitle.textContent = title;
         webPreviewTitle.textContent = title;
+        webPreviewCard.dataset.palette = webPalette;
         webPreviewCard.style.setProperty("--preview-radius", `${radius}px`);
-        webPreviewCard.style.setProperty("--preview-brand", webColor);
       }
 
       webTitleInput.addEventListener("input", renderWeb);
@@ -871,6 +908,7 @@
       webSwatches.forEach((btn) => {
         btn.addEventListener("click", () => {
           webColor = btn.dataset.webColor || "#1D4ED8";
+          webPalette = btn.dataset.webPalette || "cobalt";
           webSwatches.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("is-active", active);
@@ -894,6 +932,7 @@
           webTitleInput.value = "Мій перший сайт";
           webRadiusInput.value = "14";
           webColor = "#1D4ED8";
+          webPalette = "cobalt";
           webClicks = 0;
           webClickStat.textContent = "Кліків: 0";
           webPreviewFeedback.textContent = "Натисніть кнопку";
@@ -1277,11 +1316,29 @@
         dot.type = "button";
         dot.className = "reviews-dot";
         dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-controls", "revTrack");
         dot.setAttribute("aria-label", `Показати відгук ${i + 1}`);
         dot.setAttribute("aria-selected", String(i === currentIdx));
+        dot.tabIndex = i === currentIdx ? 0 : -1;
         dot.addEventListener("click", () => {
           scrollToSlide(i);
           resetAutoTimer();
+        });
+        dot.addEventListener("keydown", (e) => {
+          const allDots = revDots.querySelectorAll(".reviews-dot");
+          if (!allDots.length) return;
+          let targetIdx = null;
+          if (e.key === "ArrowRight") targetIdx = (i + 1) % allDots.length;
+          if (e.key === "ArrowLeft") targetIdx = (i - 1 + allDots.length) % allDots.length;
+          if (e.key === "Home") targetIdx = 0;
+          if (e.key === "End") targetIdx = allDots.length - 1;
+          if (targetIdx !== null) {
+            e.preventDefault();
+            scrollToSlide(targetIdx);
+            resetAutoTimer();
+            const targetDot = revDots.querySelectorAll(".reviews-dot")[targetIdx];
+            if (targetDot) targetDot.focus();
+          }
         });
         revDots.appendChild(dot);
       }
@@ -1290,7 +1347,9 @@
     function updateDotStates() {
       const dots = revDots.querySelectorAll(".reviews-dot");
       dots.forEach((dot, i) => {
-        dot.setAttribute("aria-selected", String(i === currentIdx));
+        const active = i === currentIdx;
+        dot.setAttribute("aria-selected", String(active));
+        dot.tabIndex = active ? 0 : -1;
       });
     }
 

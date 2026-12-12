@@ -669,7 +669,7 @@ a {
 
 .code-ln {
   text-align: right;
-  color: #475569;
+  color: #7c8ea6;
   user-select: none;
   font-variant-numeric: tabular-nums;
 }
@@ -696,7 +696,7 @@ a {
 }
 
 .tok-cm {
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .tok-tag {
@@ -728,7 +728,7 @@ a {
 }
 
 .hero-showcase__output-meta {
-  color: #64748b;
+  color: #94a3b8;
   font-weight: 600;
 }
 
@@ -1518,8 +1518,8 @@ a {
   font-size: 0.9375rem;
 }
 
-.sandbox-text-input:focus {
-  outline: none;
+.sandbox-text-input:focus-visible {
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
@@ -1637,7 +1637,8 @@ a {
 
 /* Web Preview Widget */
 .web-preview-card {
-  --preview-brand: #1d4ed8;
+  --preview-btn: #1d4ed8;
+  --preview-kicker: #1d4ed8;
   --preview-radius: 14px;
   width: min(380px, 100%);
   padding: 24px;
@@ -1647,10 +1648,32 @@ a {
   transition: border-radius 0.18s var(--ease);
 }
 
+.web-preview-card[data-palette="emerald"] {
+  --preview-btn: #047857;
+  --preview-kicker: #047857;
+}
+
+.web-preview-card[data-palette="amber"] {
+  --preview-btn: #b45309;
+  --preview-kicker: #b45309;
+}
+
+[data-theme="dark"] .web-preview-card {
+  --preview-kicker: #60a5fa;
+}
+
+[data-theme="dark"] .web-preview-card[data-palette="emerald"] {
+  --preview-kicker: #34d399;
+}
+
+[data-theme="dark"] .web-preview-card[data-palette="amber"] {
+  --preview-kicker: #fbbf24;
+}
+
 .web-preview__kicker {
   font-size: 0.78125rem;
   font-weight: 700;
-  color: var(--preview-brand);
+  color: var(--preview-kicker);
   margin-bottom: 8px;
 }
 
@@ -1681,7 +1704,7 @@ a {
   padding: 8px 16px;
   border: none;
   border-radius: calc(var(--preview-radius) * 0.55);
-  background: var(--preview-brand);
+  background: var(--preview-btn);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -2565,10 +2588,10 @@ a {
   resize: vertical;
 }
 
-.form__field input:focus,
-.form__field select:focus,
-.form__field textarea:focus {
-  outline: none;
+.form__field input:focus-visible,
+.form__field select:focus-visible,
+.form__field textarea:focus-visible {
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
