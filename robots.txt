@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# Search and AI search crawlers explicitly permitted
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 Sitemap: https://tsyupro.pp.ua/sitemap.xml
