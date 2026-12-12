@@ -49,27 +49,59 @@
   const navLinks = document.getElementById("navLinks");
   const navMask = document.getElementById("navMask");
 
-  function setMenuOpen(open) {
+  const mobileMenuMq = window.matchMedia("(max-width: 900px)");
+
+  function syncMenuAccessibility(open) {
+    if (!navLinks) return;
+    if (mobileMenuMq.matches) {
+      navLinks.setAttribute("aria-hidden", String(!open));
+    } else {
+      navLinks.removeAttribute("aria-hidden");
+    }
+  }
+
+  function setMenuOpen(open, restoreFocus = false) {
     if (!nav || !navLinks || !navToggle || !navMask) return;
     navLinks.classList.toggle("is-open", open);
     navMask.classList.toggle("is-open", open);
     nav.classList.toggle("nav--menu", open);
+    document.body.classList.toggle("menu-open", open);
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    syncMenuAccessibility(open);
+    if (!open && restoreFocus) {
+      navToggle.focus();
+    }
   }
 
   if (navToggle && navLinks && navMask) {
+    syncMenuAccessibility(false);
+
     navToggle.addEventListener("click", () => {
       setMenuOpen(!navLinks.classList.contains("is-open"));
     });
 
-    navMask.addEventListener("click", () => setMenuOpen(false));
+    navMask.addEventListener("click", () => setMenuOpen(false, true));
 
     navLinks.addEventListener("click", (e) => {
       if (e.target.closest("a") || e.target.closest("[data-open-modal]")) {
         setMenuOpen(false);
       }
     });
+
+    const handleBreakpointChange = () => {
+      if (!mobileMenuMq.matches && navLinks.classList.contains("is-open")) {
+        setMenuOpen(false);
+      } else {
+        syncMenuAccessibility(navLinks.classList.contains("is-open"));
+      }
+    };
+
+    if (typeof mobileMenuMq.addEventListener === "function") {
+      mobileMenuMq.addEventListener("change", handleBreakpointChange);
+    } else {
+      window.addEventListener("resize", handleBreakpointChange, { passive: true });
+    }
   }
 
   /* =========================================================================
@@ -1277,16 +1309,23 @@
     function syncIndexFromScroll() {
       const max = getMaxIndex();
       const scrollLeft = revTrack.scrollLeft;
+      const maxScrollLeft = revTrack.scrollWidth - revTrack.clientWidth;
       let closest = 0;
-      let minDiff = Infinity;
-      for (let i = 0; i <= max; i += 1) {
-        const pos = slides[i].offsetLeft - revTrack.offsetLeft;
-        const diff = Math.abs(pos - scrollLeft);
-        if (diff < minDiff) {
-          minDiff = diff;
-          closest = i;
+
+      if (maxScrollLeft > 0 && Math.abs(scrollLeft - maxScrollLeft) <= 6) {
+        closest = max;
+      } else {
+        let minDiff = Infinity;
+        for (let i = 0; i <= max; i += 1) {
+          const pos = slides[i].offsetLeft - revTrack.offsetLeft;
+          const diff = Math.abs(pos - scrollLeft);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = i;
+          }
         }
       }
+
       if (closest !== currentIdx) {
         currentIdx = closest;
         updateDotStates();
@@ -1335,6 +1374,8 @@
 
     revTrack.addEventListener("mouseenter", stopAutoTimer);
     revTrack.addEventListener("mouseleave", resetAutoTimer);
+    revTrack.addEventListener("touchstart", stopAutoTimer, { passive: true });
+    revTrack.addEventListener("touchend", resetAutoTimer, { passive: true });
     revTrack.addEventListener("focusin", stopAutoTimer);
     revTrack.addEventListener("focusout", resetAutoTimer);
 
@@ -1398,7 +1439,7 @@
       if (activeModal) {
         closeDialog(activeModal);
       } else if (navLinks && navLinks.classList.contains("is-open")) {
-        setMenuOpen(false);
+        setMenuOpen(false, true);
       }
       return;
     }
